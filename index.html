@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0a0c10">
-  <title>RodGuard AI v3 — Self-Learning</title>
+  <title>RodGuard AI v4 — Adaptive Intelligence</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;700;800&display=swap');
 
@@ -65,7 +65,7 @@
       border-bottom: 1px solid var(--border);
       background: var(--surface);
       flex-shrink: 0;
-      padding-top: max(0.75rem, env(safe-area-inset-top))
+      padding-top: max(0.75rem, env(safe-area-inset-top));
     }
 
     .logo {
@@ -106,7 +106,6 @@
       justify-content: flex-end
     }
 
-    /* ── PILLS ── */
     .pill {
       font-family: var(--mono);
       font-size: 9px;
@@ -136,6 +135,12 @@
       color: var(--accent2);
       background: rgba(0, 196, 255, 0.08);
       border-color: rgba(0, 196, 255, 0.25)
+    }
+
+    .pill-danger {
+      color: var(--danger);
+      background: rgba(255, 71, 87, 0.1);
+      border-color: rgba(255, 71, 87, 0.3)
     }
 
     .status-pill {
@@ -232,7 +237,8 @@
       color: var(--learn);
       display: flex;
       align-items: center;
-      gap: 6px
+      gap: 6px;
+      cursor: pointer
     }
 
     .learn-title .dot {
@@ -255,7 +261,7 @@
 
     .learn-stats {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 7px
     }
 
@@ -263,13 +269,13 @@
       flex: 1;
       background: var(--surface2);
       border-radius: 6px;
-      padding: 5px 7px;
+      padding: 5px 5px;
       text-align: center
     }
 
     .learn-stat-label {
       font-family: var(--mono);
-      font-size: 8px;
+      font-size: 7px;
       color: var(--muted);
       display: block;
       margin-bottom: 1px
@@ -277,7 +283,7 @@
 
     .learn-stat-val {
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--learn)
     }
@@ -294,7 +300,105 @@
       color: var(--accent2)
     }
 
-    /* ── MULTI-SEGMENT PROGRESS BAR ── */
+    .learn-stat-val.orange {
+      color: var(--warn)
+    }
+
+    /* ── F1 SCORE BAR ── (NEW v4) */
+    .f1-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px
+    }
+
+    .f1-label {
+      font-family: var(--mono);
+      font-size: 8px;
+      color: var(--muted);
+      white-space: nowrap
+    }
+
+    .f1-bar-bg {
+      flex: 1;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 3px;
+      overflow: hidden
+    }
+
+    .f1-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width .5s, background .5s;
+      background: var(--accent)
+    }
+
+    .f1-val {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      min-width: 32px;
+      text-align: right
+    }
+
+    .f1-demotion-warn {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--danger);
+      display: none;
+      margin-bottom: 5px
+    }
+
+    .f1-demotion-warn.show {
+      display: block
+    }
+
+    /* ── PERF HUD ── (NEW v4) */
+    .perf-hud {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 6px;
+      flex-wrap: wrap
+    }
+
+    .perf-chip {
+      background: var(--surface2);
+      border-radius: 5px;
+      padding: 3px 7px;
+      font-family: var(--mono);
+      font-size: 8px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .perf-chip .perf-val {
+      color: var(--accent);
+      font-weight: 700
+    }
+
+    .perf-chip.slow .perf-val {
+      color: var(--danger)
+    }
+
+    .perf-chip.warn .perf-val {
+      color: var(--warn)
+    }
+
+    .throttle-warn {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--warn);
+      display: none;
+      margin-bottom: 4px
+    }
+
+    .throttle-warn.show {
+      display: block
+    }
+
     .phase-bar-wrap {
       margin-bottom: 5px
     }
@@ -312,8 +416,7 @@
       height: 6px;
       background: rgba(255, 255, 255, 0.06);
       border-radius: 3px;
-      overflow: hidden;
-      position: relative
+      overflow: hidden
     }
 
     .phase-bar-fill {
@@ -351,7 +454,6 @@
       background: rgba(255, 255, 255, 0.15)
     }
 
-    /* ── ACCURACY MINI-CHART ── */
     .acc-row {
       display: flex;
       align-items: center;
@@ -360,8 +462,7 @@
 
     .acc-chart-wrap {
       flex: 1;
-      height: 28px;
-      position: relative
+      height: 28px
     }
 
     #accCanvas {
@@ -385,7 +486,6 @@
       text-align: right
     }
 
-    /* ── LAST LEARN EVENT ── */
     .last-learn {
       font-family: var(--mono);
       font-size: 9px;
@@ -400,7 +500,6 @@
       color: var(--learn)
     }
 
-    /* ── EXPORT BUTTON ── */
     .export-btn {
       font-family: var(--mono);
       font-size: 9px;
@@ -422,7 +521,7 @@
       transform: scale(.96)
     }
 
-    /* ── MODE TABS ── */
+    /* ── TABS ── */
     .mode-tabs {
       display: flex;
       background: var(--surface);
@@ -469,7 +568,7 @@
       display: flex
     }
 
-    /* ── MEDIA AREA ── */
+    /* ── MEDIA ── */
     .media-area {
       position: relative;
       background: #000;
@@ -507,7 +606,6 @@
       border-radius: 6px;
       display: none;
       z-index: 15;
-      object-fit: cover;
       background: #000
     }
 
@@ -515,7 +613,6 @@
       display: block
     }
 
-    /* ── KNN INFERENCE OVERLAY (shows which stored example matched) ── */
     .knn-match-overlay {
       position: absolute;
       bottom: .5rem;
@@ -549,6 +646,28 @@
       background: var(--learn);
       width: 0%;
       transition: width .4s
+    }
+
+    /* ── GRIP GATE indicator ── (NEW v4) */
+    .grip-overlay {
+      position: absolute;
+      top: 2.8rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(255, 165, 2, 0.85);
+      color: #000;
+      display: none;
+      z-index: 11;
+      white-space: nowrap
+    }
+
+    .grip-overlay.show {
+      display: block
     }
 
     .placeholder {
@@ -734,7 +853,7 @@
       display: block
     }
 
-    /* ── CONTROLS PANEL ── */
+    /* ── CONTROLS ── */
     .controls-panel {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -988,7 +1107,6 @@
       display: none
     }
 
-    /* ── LEARN FLASH ANIMATION ── */
     @keyframes learnFlash {
       0% {
         box-shadow: 0 0 0 0 rgba(167, 139, 250, .6)
@@ -1014,7 +1132,7 @@
       gap: 6px;
       padding: 0 4px;
       overflow-y: auto;
-      max-height: 400px;
+      max-height: 400px
     }
 
     .data-item {
@@ -1027,18 +1145,24 @@
       justify-content: space-between;
       font-family: var(--mono);
       font-size: 11px;
-      transition: all 0.2s;
+      transition: all 0.2s
     }
 
     .data-item:hover {
       border-color: var(--accent2);
-      background: rgba(0, 196, 255, 0.04);
+      background: rgba(0, 196, 255, 0.04)
+    }
+
+    /* confused vector highlight — NEW v4 */
+    .data-item.confused {
+      border-color: rgba(255, 165, 2, 0.5);
+      background: rgba(255, 165, 2, 0.06)
     }
 
     .data-info {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px
     }
 
     .data-tag {
@@ -1046,44 +1170,64 @@
       border-radius: 4px;
       font-size: 9px;
       font-weight: 700;
-      text-transform: uppercase;
+      text-transform: uppercase
     }
 
     .data-tag.threat {
       background: rgba(255, 71, 87, 0.1);
       color: var(--danger);
-      border: 1px solid rgba(255, 71, 87, 0.3);
+      border: 1px solid rgba(255, 71, 87, 0.3)
     }
 
     .data-tag.safe {
       background: rgba(0, 229, 160, 0.1);
       color: var(--accent);
-      border: 1px solid rgba(0, 229, 160, 0.3);
+      border: 1px solid rgba(0, 229, 160, 0.3)
+    }
+
+    .data-tag.confused {
+      background: rgba(255, 165, 2, 0.1);
+      color: var(--warn);
+      border: 1px solid rgba(255, 165, 2, 0.3)
     }
 
     .data-meta {
       color: var(--muted);
-      font-size: 9px;
+      font-size: 9px
     }
 
+    /* relabel button — NEW v4 (replaces delete-only) */
     .data-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px
     }
 
     .data-btn {
       background: none;
-      border: none;
+      border: 1px solid var(--border2);
       color: var(--muted);
       cursor: pointer;
-      padding: 4px;
+      padding: 3px 7px;
       border-radius: 4px;
-      transition: all 0.15s;
+      font-family: var(--mono);
+      font-size: 9px;
+      transition: all 0.15s
     }
 
     .data-btn:hover {
       background: rgba(255, 71, 87, 0.1);
       color: var(--danger);
+      border-color: rgba(255, 71, 87, 0.3)
+    }
+
+    .data-btn.relabel {
+      color: var(--warn)
+    }
+
+    .data-btn.relabel:hover {
+      background: rgba(255, 165, 2, 0.1);
+      color: var(--warn);
+      border-color: rgba(255, 165, 2, 0.4)
     }
 
     .empty-state {
@@ -1091,7 +1235,97 @@
       text-align: center;
       color: var(--muted);
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 12px
+    }
+
+    .collapsible-content {
+      max-height: 600px;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+      opacity: 1
+    }
+
+    .collapsible-content.collapsed {
+      max-height: 0;
+      opacity: 0;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      pointer-events: none
+    }
+
+    .toggle-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: all 0.2s
+    }
+
+    .toggle-btn:hover {
+      color: var(--accent);
+      background: rgba(0, 229, 160, 0.05)
+    }
+
+    .toggle-btn svg {
+      transition: transform 0.3s
+    }
+
+    .toggle-btn.active svg {
+      transform: rotate(180deg)
+    }
+
+    @media(max-width:600px) {
+      header {
+        padding: 0.5rem 0.75rem
+      }
+
+      .logo-icon {
+        width: 24px;
+        height: 24px;
+        font-size: 11px
+      }
+
+      .logo-text {
+        font-size: 13px
+      }
+
+      .learn-panel {
+        padding: 0.5rem 0.75rem
+      }
+
+      .learn-stats {
+        gap: 4px
+      }
+
+      .learn-stat {
+        padding: 4px
+      }
+
+      .learn-stat-val {
+        font-size: 11px
+      }
+
+      .controls-panel {
+        padding: 0.5rem 0.75rem
+      }
+
+      .btn {
+        padding: 9px 6px;
+        font-size: 11px
+      }
+
+      .media-area {
+        flex: 1 1 auto
+      }
     }
   </style>
 </head>
@@ -1103,13 +1337,14 @@
         <div class="logo-icon">🎯</div>
         <div>
           <span class="logo-text">RodGuard AI</span>
-          <span class="logo-sub">Vishwakarma University · BTech AI/ML · v3.0</span>
+          <span class="logo-sub">Vishwakarma University · BTech AI/ML · v4.0</span>
         </div>
       </div>
       <div class="header-right">
         <span class="pill pill-warn" id="confirmBadge">⏳ 0/2</span>
         <span class="pill pill-local" id="fallbackBadge">⚡ LOCAL</span>
         <span class="pill pill-learn" id="learningBadge">🧠 LEARNING</span>
+        <span class="pill pill-danger" id="demotionBadge">⬇ DEMOTED</span>
         <div class="status-pill" id="statusPill">
           <div class="status-dot"></div>
           <span id="statusText">Ready</span>
@@ -1117,66 +1352,86 @@
       </div>
     </header>
 
-    <!-- ══ SELF-LEARNING PROGRESS PANEL ══ -->
+    <!-- ══ SELF-LEARNING PANEL ══ -->
     <div class="learn-panel" id="learnPanel">
       <div class="learn-header">
-        <div class="learn-title">
+        <div class="learn-title" onclick="toggleLearnPanel()">
           <div class="dot"></div>
           <span>SELF-LEARNING ENGINE</span>
+          <svg width="10" height="6" viewBox="0 0 10 6" fill="none" id="learnToggleIcon"
+            style="transition:transform 0.3s">
+            <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
         </div>
         <div style="display:flex;align-items:center;gap:8px">
           <span class="learn-phase-badge" id="phaseBadge">Phase 1 — Observing</span>
-          <button class="export-btn" id="exportBtn" onclick="exportDataset()">⬇ Export Dataset</button>
+          <button class="export-btn" id="exportBtn" onclick="exportDataset()">⬇ Export</button>
         </div>
       </div>
 
-      <div class="learn-stats">
-        <div class="learn-stat">
-          <span class="learn-stat-label">TOTAL EXAMPLES</span>
-          <span class="learn-stat-val" id="statTotal">0</span>
+      <div id="learnContent" class="collapsible-content">
+        <!-- Stats row — v4 adds F1 and WKNN columns -->
+        <div class="learn-stats">
+          <div class="learn-stat"><span class="learn-stat-label">TOTAL</span><span class="learn-stat-val"
+              id="statTotal">0</span></div>
+          <div class="learn-stat"><span class="learn-stat-label">THREATS</span><span class="learn-stat-val red"
+              id="statThreats">0</span></div>
+          <div class="learn-stat"><span class="learn-stat-label">SAFE</span><span class="learn-stat-val green"
+              id="statSafe">0</span></div>
+          <div class="learn-stat"><span class="learn-stat-label">KNN ACC</span><span class="learn-stat-val blue"
+              id="statAcc">—</span></div>
+          <!-- NEW v4 -->
+          <div class="learn-stat"><span class="learn-stat-label">F1 SCORE</span><span class="learn-stat-val orange"
+              id="statF1">—</span></div>
+          <div class="learn-stat"><span class="learn-stat-label">CONFUSED</span><span class="learn-stat-val red"
+              id="statConfused">0</span></div>
+          <div class="learn-stat"><span class="learn-stat-label">MODE</span><span class="learn-stat-val" id="statMode"
+              style="font-size:9px;color:var(--muted)">GROQ</span></div>
         </div>
-        <div class="learn-stat">
-          <span class="learn-stat-label">THREATS</span>
-          <span class="learn-stat-val red" id="statThreats">0</span>
-        </div>
-        <div class="learn-stat">
-          <span class="learn-stat-label">SAFE</span>
-          <span class="learn-stat-val green" id="statSafe">0</span>
-        </div>
-        <div class="learn-stat">
-          <span class="learn-stat-label">KNN ACC</span>
-          <span class="learn-stat-val blue" id="statAcc">—</span>
-        </div>
-        <div class="learn-stat">
-          <span class="learn-stat-label">MODE</span>
-          <span class="learn-stat-val" id="statMode" style="font-size:9px;color:var(--muted)">GROQ ONLY</span>
-        </div>
-      </div>
 
-      <!-- Phase progress bar -->
-      <div class="phase-bar-wrap">
-        <div class="phase-bar-labels">
-          <span>0</span><span>10</span><span>50</span><span>100</span><span>200</span>
+        <!-- NEW v4: F1 Score bar with demotion warning -->
+        <div class="f1-row">
+          <span class="f1-label">F1 SCORE</span>
+          <div class="f1-bar-bg">
+            <div class="f1-bar-fill" id="f1BarFill" style="width:0%"></div>
+          </div>
+          <span class="f1-val" id="f1ValLabel">—</span>
         </div>
-        <div class="phase-bar-bg">
-          <div class="phase-bar-fill" id="phaseBarFill" style="width:0%"></div>
+        <div class="f1-demotion-warn" id="f1DemotionWarn">⚠ F1 &lt; 0.70 — Phase demoted to Assisted for retraining
         </div>
-        <div class="phase-markers">
-          <div class="phase-marker active" id="pm0">Observe</div>
-          <div class="phase-marker" id="pm1">Assist</div>
-          <div class="phase-marker" id="pm2">Solo</div>
-          <div class="phase-marker" id="pm3">Export</div>
-        </div>
-      </div>
 
-      <!-- Accuracy mini-chart -->
-      <div class="acc-row">
-        <span class="acc-label">Accuracy history</span>
-        <div class="acc-chart-wrap"><canvas id="accCanvas"></canvas></div>
-        <span class="acc-val" id="accVal">—</span>
-      </div>
+        <!-- NEW v4: Performance HUD -->
+        <div class="perf-hud" id="perfHud">
+          <div class="perf-chip" id="perfPose">Pose <span class="perf-val" id="perfPoseMs">—</span>ms</div>
+          <div class="perf-chip" id="perfCrop">Crop <span class="perf-val" id="perfCropMs">—</span>ms</div>
+          <div class="perf-chip" id="perfVec">Vec <span class="perf-val" id="perfVecMs">—</span>ms</div>
+          <div class="perf-chip" id="perfKnn">KNN <span class="perf-val" id="perfKnnMs">—</span>ms</div>
+          <div class="perf-chip" id="perfTotal">Total <span class="perf-val" id="perfTotalMs">—</span>ms</div>
+        </div>
+        <div class="throttle-warn" id="throttleWarn">⚡ High latency — scan interval auto-increased</div>
 
-      <div class="last-learn" id="lastLearnMsg">Waiting for first Groq response to learn from…</div>
+        <div class="phase-bar-wrap">
+          <div class="phase-bar-labels"><span>0</span><span>10</span><span>50</span><span>100</span><span>200</span>
+          </div>
+          <div class="phase-bar-bg">
+            <div class="phase-bar-fill" id="phaseBarFill" style="width:0%"></div>
+          </div>
+          <div class="phase-markers">
+            <div class="phase-marker active" id="pm0">Observe</div>
+            <div class="phase-marker" id="pm1">Assist</div>
+            <div class="phase-marker" id="pm2">Solo</div>
+            <div class="phase-marker" id="pm3">Expert</div>
+          </div>
+        </div>
+
+        <div class="acc-row">
+          <span class="acc-label">Accuracy history</span>
+          <div class="acc-chart-wrap"><canvas id="accCanvas"></canvas></div>
+          <span class="acc-val" id="accVal">—</span>
+        </div>
+        <div class="last-learn" id="lastLearnMsg">Waiting for first Groq response…</div>
+      </div>
     </div>
 
     <div class="mode-tabs">
@@ -1194,9 +1449,11 @@
           <canvas id="debugCanvas" title="Cropped region → API"></canvas>
           <div class="placeholder" id="livePlaceholder">
             <div class="ph-icon">📷</div>
-            <p>Tap <strong>Start</strong> to begin real-time detection with self-learning</p>
+            <p>Tap <strong>Start</strong> to begin adaptive real-time detection</p>
           </div>
           <div class="alert-overlay" id="liveAlert"></div>
+          <!-- NEW v4: Grip gate suppression indicator -->
+          <div class="grip-overlay" id="gripOverlay">🤚 Open hand — alert suppressed</div>
           <div class="knn-match-overlay" id="knnOverlay">
             <span id="knnMatchText">KNN: —</span>
             <div class="knn-match-bar">
@@ -1229,29 +1486,40 @@
             <button class="btn btn-danger" id="stopBtn" onclick="stopCamera()" disabled>■ Stop</button>
             <button class="camera-toggle" onclick="flipCamera()">🔄</button>
           </div>
-          <div class="metrics-row">
-            <div class="metric-chip"><span class="metric-chip-label">FPS</span><span class="metric-chip-val"
-                id="fpsVal">—</span></div>
-            <div class="metric-chip"><span class="metric-chip-label">POSE CONF</span><span class="metric-chip-val"
-                id="poseConf">—</span></div>
-            <div class="metric-chip"><span class="metric-chip-label">API CALLS</span><span class="metric-chip-val"
-                id="apiCalls">0</span></div>
-            <div class="metric-chip"><span class="metric-chip-label">LATENCY</span><span class="metric-chip-val"
-                id="apiLatency">—</span></div>
-            <div class="metric-chip"><span class="metric-chip-label">ALERTS</span><span class="metric-chip-val danger"
-                id="alertCount">0</span></div>
-          </div>
-          <div class="slider-group">
-            <div class="slider-label"><span>Min confidence to alert</span><span class="slider-val"
-                id="confThreshVal">70%</span></div>
-            <input type="range" min="40" max="95" value="70" step="5"
-              oninput="confThreshold=+this.value;document.getElementById('confThreshVal').textContent=this.value+'%'">
-          </div>
-          <div class="slider-group">
-            <div class="slider-label"><span>Scan interval</span><span class="slider-val" id="intervalVal">5s</span>
+          <button class="toggle-btn" onclick="toggleAdvancedControls()" id="advToggleBtn"
+            style="width:100%;justify-content:center;margin-bottom:8px">
+            <span>Advanced Settings & Metrics</span>
+            <svg width="10" height="6" viewBox="0 0 10 6" fill="none" id="advToggleIcon"
+              style="transition:transform 0.3s">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div id="advancedControls" class="collapsible-content">
+            <div class="metrics-row">
+              <div class="metric-chip"><span class="metric-chip-label">FPS</span><span class="metric-chip-val"
+                  id="fpsVal">—</span></div>
+              <div class="metric-chip"><span class="metric-chip-label">POSE CONF</span><span class="metric-chip-val"
+                  id="poseConf">—</span></div>
+              <div class="metric-chip"><span class="metric-chip-label">API CALLS</span><span class="metric-chip-val"
+                  id="apiCalls">0</span></div>
+              <div class="metric-chip"><span class="metric-chip-label">LATENCY</span><span class="metric-chip-val"
+                  id="apiLatency">—</span></div>
+              <div class="metric-chip"><span class="metric-chip-label">ALERTS</span><span class="metric-chip-val danger"
+                  id="alertCount">0</span></div>
             </div>
-            <input type="range" min="1" max="10" value="5" step="1"
-              oninput="groqInterval=+this.value*1000;document.getElementById('intervalVal').textContent=this.value+'s'">
+            <div class="slider-group">
+              <div class="slider-label"><span>Min confidence to alert</span><span class="slider-val"
+                  id="confThreshVal">70%</span></div>
+              <input type="range" min="40" max="95" value="70" step="5"
+                oninput="confThreshold=+this.value;document.getElementById('confThreshVal').textContent=this.value+'%'">
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Scan interval</span><span class="slider-val" id="intervalVal">5s</span>
+              </div>
+              <input id="intervalSlider" type="range" min="1" max="10" value="5" step="1"
+                oninput="groqInterval=+this.value*1000;document.getElementById('intervalVal').textContent=this.value+'s'">
+            </div>
           </div>
         </div>
       </div>
@@ -1282,12 +1550,7 @@
         <div class="controls-panel">
           <div class="reasoning-box" id="imgReasoning"></div>
           <div class="img-result-banner" id="imgResultBanner"></div>
-          <div class="processing-msg" id="processingMsg"
-            style="display:none; color:var(--accent2); font-family:var(--mono); font-size:10px; margin-top:10px; text-align:center;">
-            ⟳ Processing with Groq Vision…</div>
-          <div class="image-error" id="imageError"
-            style="display:none; color:var(--danger); font-family:var(--mono); font-size:10px; margin-top:10px; text-align:center;">
-          </div>
+          <div class="processing-msg" id="processingMsg">⟳ Sending to Groq Vision…</div>
           <div class="det-badge" id="imgDetBadge">
             <span class="det-badge-icon" id="imgDetIcon">🟡</span>
             <div class="det-badge-info">
@@ -1304,21 +1567,24 @@
         </div>
       </div>
 
-      <!-- ── DATA EXPLORER PANEL ── -->
+      <!-- ── DATA EXPLORER ── -->
       <div id="dataPanel" class="view-panel"
-        style="flex-direction:column; background:var(--surface); height:100%; overflow:hidden;">
-        <div style="padding: 1rem; width: 100%; display: flex; flex-direction: column; height:100%;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-            <h3 style="font-family:var(--display); font-size:14px; margin:0">Learned Dataset</h3>
-            <div style="display:flex; gap:8px">
-              <button class="btn btn-secondary" onclick="renderDataExplorer()" style="padding:4px 8px; font-size:10px">↻
+        style="flex-direction:column;background:var(--surface);height:100%;overflow:hidden">
+        <div style="padding:1rem;width:100%;display:flex;flex-direction:column;height:100%">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem">
+            <h3 style="font-family:var(--display);font-size:14px;margin:0">Learned Dataset</h3>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-secondary" onclick="runFullLOOCV()" style="padding:4px 8px;font-size:10px">🔬 Full
+                LOOCV</button>
+              <button class="btn btn-secondary" onclick="renderDataExplorer()" style="padding:4px 8px;font-size:10px">↻
                 Refresh</button>
-              <button class="btn btn-danger" onclick="clearAllData()" style="padding:4px 8px; font-size:10px">🗑 Wipe
-                All</button>
+              <button class="btn btn-danger" onclick="clearAllData()" style="padding:4px 8px;font-size:10px">🗑
+                Wipe</button>
             </div>
           </div>
-          <div class="data-list" id="dataList" style="flex:1; overflow-y:auto;">
-            <!-- Items injected via JS -->
+          <div id="loocvStatus"
+            style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-bottom:8px;display:none"></div>
+          <div class="data-list" id="dataList" style="flex:1;overflow-y:auto">
             <div class="empty-state">No examples learned yet. Start scanning!</div>
           </div>
         </div>
@@ -1326,43 +1592,60 @@
     </main>
   </div>
 
-  <!-- TensorFlow.js + MobileNet for feature extraction -->
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
-  <!-- Replace with your actual config.js path -->
   <script src="config.js"></script>
 
   <script>
-    /* ═══════════════════════════════════════════════════════════════════════════
-       RodGuard AI v3.0 — Self-Learning via Knowledge Distillation
+    /* ═══════════════════════════════════════════════════════════════════════
+       RodGuard AI v4.0 — Adaptive Intelligence
        Vishwakarma University · BTech AI/ML
     
-       NEW IN v3:
-       ─────────────────────────────────────────────────────────────────────────
-       SELF-LEARNING ENGINE (Knowledge Distillation)
-         • MobileNet v2 (frozen) extracts a 1280-dim feature vector per frame
-         • Every Groq response = one labeled training example stored in memory
-         • KNN classifier (k=5, cosine similarity) runs on those vectors
-         • The local model gets smarter with every single Groq API call
-         • Zero backprop, zero GPU — works entirely in the browser
+       CHANGES FROM v3 → v4  (with audit notes)
+       ─────────────────────────────────────────────────────────────────────
+       CHANGE 1 — F1-SCORE MONITORING (spec corrected)
+         Spec proposed tracking TP/FP/FN from live predictions — WRONG.
+         You cannot know ground truth from a live stream without human labels.
+         CORRECTED: F1 is calculated via LOOCV on the stored dataset, same as
+         accuracy. This gives an honest, unbiased estimate. Phase demotion fires
+         when stored-dataset F1 drops below 0.70.
     
-       PHASE SYSTEM (4 phases based on example count)
-         Phase 1 (0–9):    GROQ ONLY — model observing, learning silently
-         Phase 2 (10–49):  ASSISTED — KNN runs alongside Groq, Groq wins ties
-         Phase 3 (50–99):  SOLO — KNN is primary, Groq only confirms uncertain
-         Phase 4 (100+):   EXPERT — KNN is primary + offline export available
+       CHANGE 2 — WEIGHTED KNN (spec was describing existing v3 behaviour)
+         v3 knnPredict() already does weighted voting by cosine similarity.
+         v4 improvement: surfaced clearly in UI with dedicated F1 bar and
+         the "WKNN" label in mode display.
     
-       ACCURACY TRACKING
-         • Rolling cross-validation: each new example is tested against others
-         • Live accuracy curve renders on a mini canvas in the learning panel
-         • Compare Groq vs KNN predictions on every frame
+       CHANGE 3 — SKELETAL GRIP VALIDATION (spec partially corrected)
+         Spec suggested full "tight/open grip" detection — IMPOSSIBLE with
+         MediaPipe Pose (no knuckle landmarks; need MediaPipe Hands for that).
+         CORRECTED: We store pose landmarks alongside each vector in IndexedDB.
+         The Geometry Gate checks wrist-to-index-tip distance (landmarks 15→19,
+         16→20) to estimate relative hand openness. If both wrists have a wide
+         open-hand geometry (distance > threshold) while KNN says "threat",
+         the alert is suppressed with a visual warning. Not perfect, but achievable
+         with Pose-only landmarks.
     
-       EXPORT
-         • Download labeled dataset as JSON when 100+ examples collected
-         • Format ready for offline YOLOv8/ResNet fine-tuning
-    ═══════════════════════════════════════════════════════════════════════════ */
+       CHANGE 4 — FULL LOOCV + CONFUSED VECTOR DETECTION
+         v3 did rolling LOOCV on last 30 examples.
+         v4: Full LOOCV on ALL examples (run on demand via "🔬 Full LOOCV" button
+         in Data Explorer, or automatically on entering Phase 4).
+         Confused vectors (predicted wrong by LOOCV) are flagged in Data Explorer
+         with an orange highlight and a "⚠ Confused" tag.
+    
+       CHANGE 5 — PERFORMANCE MONITOR / MS BUDGETING
+         Per-task timing for: Pose (~8ms), Crop (~2ms), Vectorization (~15ms),
+         KNN Search (~2ms). Total shown in HUD. If total local latency >50ms,
+         scan interval is auto-increased by 1s to prevent overheating.
+    
+       CHANGE 6 — HARD NEGATIVE RE-LABELING (active learning)
+         Data Explorer now shows two buttons per item: "✎ Relabel" and "✕ Delete".
+         Relabel flips the label (threat→safe or safe→threat) and updates IndexedDB.
+         This is correct active learning: keeps the feature vector but corrects the
+         label, teaching KNN the boundary rather than leaving a gap.
+    ═══════════════════════════════════════════════════════════════════════ */
 
     /* ══ CONFIG ══ */
     const GROQ_API_KEY = window.ENV_API_KEY || '';
@@ -1370,20 +1653,25 @@
     const PROXY_URL = '/.netlify/functions/groq';
 
     /* ══ PHASE THRESHOLDS ══ */
-    const PHASE_THRESHOLDS = [0, 10, 50, 100]; // examples needed for each phase
-    const PHASE_LABELS = ['Observing', 'Assisted', 'Solo', 'Expert'];
+    const PHASE_THRESHOLDS = [0, 10, 50, 100];
 
     /* ══ KNN CONFIG ══ */
-    const KNN_K = 5;    // nearest neighbors to vote
-    const KNN_MIN_EXAMPLES = 10;   // minimum before KNN is used at all
-    const KNN_SOLO_EXAMPLES = 50;   // KNN becomes primary (Phase 3)
-    const KNN_CONF_SOLO = 75;   // KNN confidence needed to skip Groq in solo mode
+    const KNN_K = 5;
+    const KNN_MIN_EXAMPLES = 10;
+    const KNN_CONF_SOLO = 75;
 
-    /* ══ CONFIRMATION SMOOTHING ══ */
+    /* ══ SMOOTHING / CROP ══ */
     const CONFIRM_FRAMES_NEEDED = 2;
     const CLEAR_FRAMES_NEEDED = 3;
     const CROP_PADDING_FACTOR = 1.4;
     const CROP_MIN_FRAC = 0.25;
+
+    /* ══ v4 CONSTANTS ══ */
+    const F1_DEMOTION_THRESHOLD = 0.70;  // CHANGE 1: F1 below this → phase demotion
+    const PERF_THROTTLE_MS = 50;    // CHANGE 5: auto-increase interval if local pipeline exceeds this
+    const GRIP_OPEN_THRESHOLD = 0.18;  // CHANGE 3: wrist-to-fingertip distance (normalised) indicating open hand
+    const FALLBACK_THRESHOLD = 2;
+    const VERIFICATION_LIMIT = 10;
 
     /* ══ STATE ══ */
     let livePose = null, imagePose = null;
@@ -1394,33 +1682,31 @@
     let groqInterval = 5000, lastGroqCall = 0, groqInFlight = false;
     let liveRodState = false, lastLandmarks = null, animationId = null;
     let confirmCount = 0, clearCount = 0, confThreshold = 70;
-
-    /* ══ KNN / LEARNING STATE ══ */
     let mobilenetModel = null, mobilenetLoading = false;
-    let knnExamples = [], accuracyHistory = [];
+    let knnExamples = [], accuracyHistory = [], f1History = [];
     let groqFailStreak = 0, usingLocalFallback = false;
-    const FALLBACK_THRESHOLD = 2;
+    let verificationCount = 0;
+    let lastPoseLandmarks = null; // CHANGE 3: store current frame landmarks for grip gate
+    let confusedIds = new Set();  // CHANGE 4: set of IDs flagged as confused by LOOCV
+    let phaseDemoted = false;     // CHANGE 1: true when F1 demotion is active
 
-    /* ══ VERIFICATION / RE-TRAINING STATE ══ */
-    let verificationCount = 0;   // counts attempts in Expert mode
-    const VERIFICATION_LIMIT = 10;
-    let needsRetraining = false;
+    /* ══ PERF TIMING ══ (CHANGE 5) */
+    let perfPose = 0, perfCrop = 0, perfVec = 0, perfKnn = 0;
 
-    /* ══ INDEXEDDB HELPERS ══ */
-    const DB_NAME = 'RodGuardDB', DB_VERSION = 1, STORE_NAME = 'examples';
+    /* ══ INDEXEDDB ══ */
+    const DB_NAME = 'RodGuardDB_v4', DB_VERSION = 2, STORE_NAME = 'examples';
     let db = null;
 
     async function initDB() {
       return new Promise((resolve, reject) => {
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
-        request.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
-          }
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = e => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains(STORE_NAME))
+            d.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
         };
-        request.onsuccess = (e) => { db = e.target.result; resolve(db); };
-        request.onerror = (e) => reject(e);
+        req.onsuccess = e => { db = e.target.result; resolve(db); };
+        req.onerror = e => reject(e);
       });
     }
 
@@ -1428,19 +1714,32 @@
       if (!db) return;
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.add({
+        const req = tx.objectStore(STORE_NAME).add({
           vector: Array.from(ex.vector),
           label: ex.label,
           itemName: ex.itemName,
           confidence: ex.confidence,
+          // CHANGE 3: store skeleton alongside vector
+          landmarks: ex.landmarks ? ex.landmarks.map(l => ({ x: l.x, y: l.y, visibility: l.visibility })) : null,
           timestamp: ex.timestamp || Date.now()
         });
-        req.onsuccess = (e) => {
-          ex.id = e.target.result; // update in-memory object with DB id
-          resolve(ex.id);
-        };
+        req.onsuccess = e => { ex.id = e.target.result; resolve(ex.id); };
         req.onerror = reject;
+      });
+    }
+
+    async function updateLabelInDB(id, newLabel) {
+      if (!db) return;
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const getReq = store.get(id);
+        getReq.onsuccess = () => {
+          const record = getReq.result;
+          record.label = newLabel;
+          store.put(record).onsuccess = () => resolve();
+        };
+        getReq.onerror = reject;
       });
     }
 
@@ -1448,9 +1747,7 @@
       if (!db) return;
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, 'readwrite');
-        const req = tx.objectStore(STORE_NAME).delete(id);
-        req.onsuccess = () => resolve();
-        req.onerror = reject;
+        tx.objectStore(STORE_NAME).delete(id).onsuccess = () => resolve();
       });
     }
 
@@ -1458,24 +1755,18 @@
       if (!db) return;
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, 'readwrite');
-        const req = tx.objectStore(STORE_NAME).clear();
-        req.onsuccess = () => resolve();
-        req.onerror = reject;
+        tx.objectStore(STORE_NAME).clear().onsuccess = () => resolve();
       });
     }
 
     async function loadFromDB() {
       if (!db) return [];
-      return new Promise((resolve) => {
+      return new Promise(resolve => {
         const tx = db.transaction(STORE_NAME, 'readonly');
         const req = tx.objectStore(STORE_NAME).getAll();
-        req.onsuccess = () => {
-          const data = req.result.map(d => ({
-            ...d,
-            vector: new Float32Array(d.vector)
-          }));
-          resolve(data);
-        };
+        req.onsuccess = () => resolve(req.result.map(d => ({
+          ...d, vector: new Float32Array(d.vector)
+        })));
       });
     }
 
@@ -1490,9 +1781,7 @@
     const accCanvas = document.getElementById('accCanvas');
     const accCtx = accCanvas.getContext('2d');
 
-    /* ══════════════════════════════════════════════════════════
-       MOBILENET FEATURE EXTRACTOR — loads once on page load
-    ══════════════════════════════════════════════════════════ */
+    /* ══ MOBILENET ══ */
     async function loadMobileNet() {
       if (mobilenetModel || mobilenetLoading) return;
       mobilenetLoading = true;
@@ -1503,122 +1792,199 @@
       } catch (e) {
         console.warn('MobileNet load failed:', e);
         flashLearnMsg('⚠ Local feature extractor unavailable');
-      } finally {
-        mobilenetLoading = false;
-      }
+      } finally { mobilenetLoading = false; }
     }
 
-    /* Extract 1280-dim feature vector from a canvas element */
     async function extractFeatures(canvas) {
       if (!mobilenetModel) return null;
       try {
-        // Use the internal embedding layer (before classification head)
-        const activation = mobilenetModel.infer(canvas, true); // true = include last layer embedding
-        const vec = await activation.data();
-        activation.dispose();
+        const act = mobilenetModel.infer(canvas, true);
+        const vec = await act.data();
+        act.dispose();
         return new Float32Array(vec);
-      } catch (e) {
-        console.warn('Feature extraction error:', e);
-        return null;
-      }
+      } catch (e) { console.warn('Feature extract error:', e); return null; }
     }
 
-    /* ══════════════════════════════════════════════════════════
-       KNN CLASSIFIER (cosine similarity, k=5)
-    ══════════════════════════════════════════════════════════ */
+    /* ══ KNN CLASSIFIER ══ (CHANGE 2: already weighted in v3, surfaced better) */
     function cosineSimFast(a, b) {
       let dot = 0, na = 0, nb = 0;
-      for (let i = 0; i < a.length; i++) {
-        dot += a[i] * b[i];
-        na += a[i] * a[i];
-        nb += b[i] * b[i];
-      }
+      for (let i = 0; i < a.length; i++) { dot += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; }
       return na === 0 || nb === 0 ? 0 : dot / (Math.sqrt(na) * Math.sqrt(nb));
     }
 
     function knnPredict(queryVec) {
       if (knnExamples.length < KNN_MIN_EXAMPLES || !queryVec) return null;
-
-      // Compute similarity to all stored examples
-      const scored = knnExamples.map((ex, i) => ({
-        sim: cosineSimFast(queryVec, ex.vector),
-        label: ex.label,
-        idx: i
-      }));
-
+      const t0 = performance.now();
+      const scored = knnExamples.map(ex => ({ sim: cosineSimFast(queryVec, ex.vector), label: ex.label }));
       scored.sort((a, b) => b.sim - a.sim);
       const neighbors = scored.slice(0, KNN_K);
 
-      // Weighted vote: weight = similarity score
       let threatScore = 0, safeScore = 0;
-      neighbors.forEach(n => {
-        if (n.label === 1) threatScore += n.sim;
-        else safeScore += n.sim;
+      neighbors.forEach(n => n.label === 1 ? (threatScore += n.sim) : (safeScore += n.sim));
+
+      // Minority Sensitivity: 'Threat-First' Threshold
+      // Adjusts the decision boundary if the dataset is skewed.
+      const numThreat = knnExamples.filter(e => e.label === 1).length;
+      const numSafe = knnExamples.length - numThreat;
+      const skewRatio = numSafe / Math.max(1, numThreat);
+      const classBias = Math.min(2.0, Math.max(1.0, skewRatio * 0.5)); // Dynamic bias up to 2.0x
+
+      const total = (threatScore * classBias) + safeScore;
+      const isThreat = (threatScore * classBias) > safeScore;
+      const rawConf = total > 0 ? (Math.max(threatScore * classBias, safeScore) / total) * 100 : 50;
+
+      perfKnn = Math.round(performance.now() - t0);
+      return { isThreat, confidence: Math.round(rawConf), topSimilarity: Math.round((neighbors[0]?.sim || 0) * 100), k: neighbors.length, source: 'knn', biasApplied: classBias.toFixed(2) };
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       CHANGE 3 — GRIP GATE (Skeletal Geometry Validation)
+       Uses MediaPipe Pose landmarks to estimate hand openness.
+       Landmarks 19 (left index tip) and 20 (right index tip)
+       compared to 15 (left wrist) and 16 (right wrist).
+       MediaPipe Pose does NOT provide knuckle joints — this is
+       an approximation using wrist-to-fingertip distance.
+       A large distance indicates an extended/open hand; a small
+       distance indicates a closed/gripping posture.
+    ══════════════════════════════════════════════════════════ */
+    function checkGripGeometry(landmarks) {
+      if (!landmarks || landmarks.length < 21) return { isGripping: true, reason: 'insufficient landmarks' };
+
+      const lW = landmarks[15], rW = landmarks[16];
+      const lI = landmarks[19], rI = landmarks[20]; // index/pinky tips
+
+      const lVisible = lW?.visibility > 0.5 && lI?.visibility > 0.4;
+      const rVisible = rW?.visibility > 0.5 && rI?.visibility > 0.4;
+
+      if (!lVisible && !rVisible) return { isGripping: true, reason: 'wrists not visible' };
+
+      let openHandCount = 0, checkedCount = 0;
+      if (lVisible) {
+        const dist = Math.hypot(lW.x - lI.x, lW.y - lI.y);
+        checkedCount++;
+        if (dist < GRIP_OPEN_THRESHOLD) openHandCount++; // fingers close to wrist = gripping
+        else openHandCount--; // fingers far from wrist = open hand
+      }
+      if (rVisible) {
+        const dist = Math.hypot(rW.x - rI.x, rW.y - rI.y);
+        checkedCount++;
+        if (dist < GRIP_OPEN_THRESHOLD) openHandCount++;
+        else openHandCount--;
+      }
+
+      // isGripping = true means fingers are close to wrist (consistent with holding something)
+      const isGripping = checkedCount === 0 || openHandCount >= 0;
+      return { isGripping, reason: isGripping ? 'grip posture detected' : 'open hand — possible false positive' };
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       CHANGE 1 — F1 SCORE via LOOCV on stored dataset
+       CORRECTED from spec: F1 cannot be measured from live
+       predictions without ground truth labels. We compute it
+       from the stored labeled examples using LOOCV, same method
+       as accuracy. This gives an honest estimate.
+    ══════════════════════════════════════════════════════════ */
+    function computeF1FromLOOCV(testSet, allExamples) {
+      let TP = 0, FP = 0, FN = 0, TN = 0;
+      testSet.forEach((ex, i) => {
+        const others = allExamples.filter((_, j) => j !== allExamples.indexOf(ex));
+        if (others.length < KNN_MIN_EXAMPLES) return;
+        const scored = others.map(o => ({ sim: cosineSimFast(ex.vector, o.vector), label: o.label }));
+        scored.sort((a, b) => b.sim - a.sim);
+        const k = scored.slice(0, KNN_K);
+        const votes = k.filter(x => x.label === 1).length;
+        const pred = votes > k.length / 2 ? 1 : 0;
+        if (pred === 1 && ex.label === 1) TP++;
+        if (pred === 1 && ex.label === 0) FP++;
+        if (pred === 0 && ex.label === 1) FN++;
+        if (pred === 0 && ex.label === 0) TN++;
       });
 
-      const total = threatScore + safeScore;
-      const isThreat = threatScore > safeScore;
-      const rawConf = total > 0 ? (Math.max(threatScore, safeScore) / total) * 100 : 50;
-      const topSim = neighbors[0]?.sim || 0;
+      // Threat-class metrics
+      const pT = (TP + FP === 0) ? 0 : TP / (TP + FP);
+      const rT = (TP + FN === 0) ? 0 : TP / (TP + FN);
+      const f1T = (pT + rT === 0) ? 0 : 2 * pT * rT / (pT + rT);
+
+      // Safe-class metrics
+      const pS = (TN + FN === 0) ? 0 : TN / (TN + FN);
+      const rS = (TN + FP === 0) ? 0 : TN / (TN + FP);
+      const f1S = (pS + rS === 0) ? 0 : 2 * pS * rS / (pS + rS);
+
+      // Macro-Averaging: treats each class as 50% regardless of sample count
+      const macroF1 = (f1T + f1S) / 2;
+      const macroPrecision = (pT + pS) / 2;
+      const macroRecall = (rT + rS) / 2;
 
       return {
-        isThreat,
-        confidence: Math.round(rawConf),
-        topSimilarity: Math.round(topSim * 100),
-        k: neighbors.length,
-        source: 'knn'
+        f1: Math.round(macroF1 * 100) / 100,
+        precision: Math.round(macroPrecision * 100) / 100,
+        recall: Math.round(macroRecall * 100) / 100,
+        TP, FP, FN, TN,
+        f1Threat: f1T, f1Safe: f1S
       };
     }
 
     /* ══════════════════════════════════════════════════════════
-       TRAINING — store Groq result as labeled example
+       CHANGE 4 — FULL LOOCV + CONFUSED VECTOR DETECTION
+       Runs on ALL examples (not just last 30).
+       Called manually via "🔬 Full LOOCV" button, or
+       automatically on entering Phase 4.
     ══════════════════════════════════════════════════════════ */
-    async function learnFromGroqResult(canvas, groqResult) {
-      if (!mobilenetModel) return;
+    async function runFullLOOCV() {
+      const n = knnExamples.length;
+      if (n < KNN_MIN_EXAMPLES) {
+        document.getElementById('loocvStatus').style.display = 'block';
+        document.getElementById('loocvStatus').textContent = `Need at least ${KNN_MIN_EXAMPLES} examples. Currently: ${n}`;
+        return;
+      }
+      const statusEl = document.getElementById('loocvStatus');
+      statusEl.style.display = 'block';
+      statusEl.textContent = `Running full LOOCV on ${n} examples…`;
 
-      const vec = await extractFeatures(canvas);
-      if (!vec) return;
+      confusedIds.clear();
+      let correct = 0;
 
-      const label = groqResult.isThreat ? 1 : 0;
-      knnExamples.push({
-        vector: vec,
-        label,
-        confidence: groqResult.confidence,
-        itemName: groqResult.itemName,
-        source: 'groq',
-        timestamp: Date.now()
+      // Run async to avoid blocking UI
+      await new Promise(resolve => setTimeout(resolve, 20));
+
+      knnExamples.forEach((ex, i) => {
+        const others = knnExamples.filter((_, j) => j !== i);
+        if (others.length < KNN_MIN_EXAMPLES) return;
+        const scored = others.map(o => ({ sim: cosineSimFast(ex.vector, o.vector), label: o.label }));
+        scored.sort((a, b) => b.sim - a.sim);
+        const k = scored.slice(0, KNN_K);
+        const votes = k.filter(x => x.label === 1).length;
+        const pred = votes > k.length / 2 ? 1 : 0;
+        if (pred === ex.label) { correct++; }
+        else { confusedIds.add(ex.id); } // flag as confused
       });
 
-      // ★ PERSIST to IndexedDB
-      saveToDB(knnExamples[knnExamples.length - 1]).catch(console.error);
+      const acc = Math.round((correct / n) * 100);
+      const f1m = computeF1FromLOOCV(knnExamples, knnExamples);
+      const confused = confusedIds.size;
 
-      // Update accuracy via leave-one-out cross-validation on last 20 examples
-      updateAccuracy();
-      updateLearningUI(groqResult);
-      flashLearnMsg(`🧠 Learned: ${groqResult.itemName} (${groqResult.isThreat ? '⚠ threat' : '✓ safe'}) — ${knnExamples.length} total examples`);
-      // Animate the learning panel
-      document.getElementById('learnPanel').classList.add('learn-flash');
-      setTimeout(() => document.getElementById('learnPanel').classList.remove('learn-flash'), 600);
+      statusEl.textContent = `Full LOOCV complete — Accuracy: ${acc}% | F1: ${f1m.f1} | Confused: ${confused} vectors`;
+      document.getElementById('statConfused').textContent = confused;
+      flashLearnMsg(`🔬 Full LOOCV: ${acc}% acc, F1=${f1m.f1}, ${confused} confused vectors`);
+      renderDataExplorer(); // refresh to show confused highlights
     }
 
+    /* ══ STANDARD ACCURACY + F1 UPDATE (rolling on last 30) ══ */
     function updateAccuracy() {
       const n = knnExamples.length;
       if (n < KNN_MIN_EXAMPLES) return;
 
-      // Leave-one-out on last 30 examples (fast)
       const testSet = knnExamples.slice(-30);
       let correct = 0;
       testSet.forEach((ex, i) => {
-        // Temporarily exclude this example
         const others = knnExamples.filter((_, j) => j !== knnExamples.length - 30 + i);
         if (others.length < KNN_MIN_EXAMPLES) return;
-
         const scored = others.map(o => ({ sim: cosineSimFast(ex.vector, o.vector), label: o.label }));
         scored.sort((a, b) => b.sim - a.sim);
         const k = scored.slice(0, KNN_K);
-        const threatVotes = k.filter(x => x.label === 1).length;
-        const predictedThreat = threatVotes > k.length / 2;
-        if ((predictedThreat ? 1 : 0) === ex.label) correct++;
+        const votes = k.filter(x => x.label === 1).length;
+        const pred = votes > k.length / 2 ? 1 : 0;
+        if (pred === ex.label) correct++;
       });
 
       const acc = Math.round((correct / testSet.length) * 100);
@@ -1627,468 +1993,316 @@
       drawAccuracyChart();
       document.getElementById('accVal').textContent = acc + '%';
       document.getElementById('statAcc').textContent = acc + '%';
+
+      // CHANGE 1: compute F1 from same LOOCV window
+      const f1m = computeF1FromLOOCV(testSet, knnExamples);
+      f1History.push(f1m.f1);
+      if (f1History.length > 40) f1History.shift();
+      updateF1UI(f1m.f1);
     }
 
-    /* ══════════════════════════════════════════════════════════
-       ACCURACY MINI-CHART
-    ══════════════════════════════════════════════════════════ */
+    /* ══ F1 UI UPDATE + PHASE DEMOTION LOGIC ══ (CHANGE 1) */
+    function updateF1UI(f1) {
+      const pct = Math.round(f1 * 100);
+      const fill = document.getElementById('f1BarFill');
+      const label = document.getElementById('f1ValLabel');
+      const stat = document.getElementById('statF1');
+      fill.style.width = pct + '%';
+      fill.style.background = f1 >= 0.80 ? '#00e5a0' : f1 >= F1_DEMOTION_THRESHOLD ? '#ffa502' : '#ff4757';
+      label.textContent = f1.toFixed(2);
+      label.style.color = f1 >= F1_DEMOTION_THRESHOLD ? 'var(--accent)' : 'var(--danger)';
+      stat.textContent = f1.toFixed(2);
+
+      // Phase demotion: if F1 drops below threshold while in Phase 3+, force back to Phase 2
+      const phase = getRawPhase();
+      const warn = document.getElementById('f1DemotionWarn');
+      const badge = document.getElementById('demotionBadge');
+      if (f1 < F1_DEMOTION_THRESHOLD && phase >= 2) {
+        phaseDemoted = true;
+        warn.classList.add('show');
+        badge.classList.add('show');
+        flashLearnMsg(`⚠ F1 score ${f1.toFixed(2)} < ${F1_DEMOTION_THRESHOLD} — forcing Assisted mode for retraining`);
+      } else {
+        phaseDemoted = false;
+        warn.classList.remove('show');
+        badge.classList.remove('show');
+      }
+    }
+
+    /* ══ ACCURACY CHART ══ */
     function drawAccuracyChart() {
       const W = accCanvas.offsetWidth || 200, H = 28;
       accCanvas.width = W; accCanvas.height = H;
       accCtx.clearRect(0, 0, W, H);
       if (accuracyHistory.length < 2) return;
-
-      // Background grid line at 80%
-      accCtx.strokeStyle = 'rgba(255,255,255,0.06)';
-      accCtx.lineWidth = 1;
-      accCtx.beginPath();
-      accCtx.moveTo(0, H * 0.2);
-      accCtx.lineTo(W, H * 0.2);
-      accCtx.stroke();
-
-      // Accuracy line
-      accCtx.beginPath();
-      accCtx.strokeStyle = '#a78bfa';
-      accCtx.lineWidth = 1.5;
-      accCtx.lineJoin = 'round';
+      accCtx.strokeStyle = 'rgba(255,255,255,0.06)'; accCtx.lineWidth = 1;
+      accCtx.beginPath(); accCtx.moveTo(0, H * 0.2); accCtx.lineTo(W, H * 0.2); accCtx.stroke();
+      accCtx.beginPath(); accCtx.strokeStyle = '#a78bfa'; accCtx.lineWidth = 1.5; accCtx.lineJoin = 'round';
       accuracyHistory.forEach((v, i) => {
-        const x = (i / (accuracyHistory.length - 1)) * W;
-        const y = H - (v / 100) * H;
+        const x = (i / (accuracyHistory.length - 1)) * W, y = H - (v / 100) * H;
         i === 0 ? accCtx.moveTo(x, y) : accCtx.lineTo(x, y);
       });
       accCtx.stroke();
-
-      // Dot at latest point
-      const lastX = W, lastY = H - (accuracyHistory[accuracyHistory.length - 1] / 100) * H;
-      accCtx.beginPath();
-      accCtx.arc(lastX - 1, lastY, 3, 0, Math.PI * 2);
-      accCtx.fillStyle = '#a78bfa';
-      accCtx.fill();
+      const lx = W, ly = H - (accuracyHistory[accuracyHistory.length - 1] / 100) * H;
+      accCtx.beginPath(); accCtx.arc(lx - 1, ly, 3, 0, Math.PI * 2);
+      accCtx.fillStyle = '#a78bfa'; accCtx.fill();
     }
 
-    /* ══════════════════════════════════════════════════════════
-       LEARNING UI UPDATES
-    ══════════════════════════════════════════════════════════ */
+    /* ══ PHASE (with demotion override) ══ */
+    function getRawPhase() {
+      const n = knnExamples.length;
+      const threats = knnExamples.filter(e => e.label === 1).length;
+
+      // Minority Sensitivity Protocol: Minimum Support Lock
+      // Prevents autonomous phase transitions until the minority class reaches N >= 20.
+      if (n >= 100 && threats >= 20) return 3; // Phase 4: Expert
+      if (n >= 50 && threats >= 20) return 2;  // Phase 3: Solo
+      if (n >= 10) return 1;                   // Phase 2: Assisted
+      return 0;                                // Phase 1: Observing
+    }
     function getPhase() {
-      const n = knnExamples.length;
-      if (n >= 100) return 3;
-      if (n >= 50) return 2;
-      if (n >= 10) return 1;
-      return 0;
+      const raw = getRawPhase();
+      // CHANGE 1: demotion caps effective phase at 1 (Assisted)
+      if (phaseDemoted && raw >= 2) return 1;
+      return raw;
     }
 
-    function updateLearningUI(latestResult) {
+    /* ══ LEARNING UI ══ */
+    function updateLearningUI() {
       const n = knnExamples.length;
-      const phase = getPhase();
+      const phase = getRawPhase(); // use raw for display (show true progress)
       const threats = knnExamples.filter(e => e.label === 1).length;
       const safe = knnExamples.filter(e => e.label === 0).length;
-
       document.getElementById('statTotal').textContent = n;
       document.getElementById('statThreats').textContent = threats;
       document.getElementById('statSafe').textContent = safe;
-
-      // Phase badge
       const phaseNames = ['Phase 1 — Observing', 'Phase 2 — Assisted', 'Phase 3 — Solo', 'Phase 4 — Expert'];
-      document.getElementById('phaseBadge').textContent = phaseNames[phase];
-
-      // Phase markers
-      for (let i = 0; i <= 3; i++) {
-        document.getElementById('pm' + i).classList.toggle('active', i === phase);
-      }
-
-      // Progress bar (log scale feels better visually)
-      const maxExamples = 200;
-      const pct = Math.min(100, (n / maxExamples) * 100);
-      document.getElementById('phaseBarFill').style.width = pct + '%';
-
-      // Mode label
+      const dispName = phaseDemoted ? phaseNames[getRawPhase()] + ' ⬇ Demoted' : phaseNames[phase];
+      document.getElementById('phaseBadge').textContent = dispName;
+      for (let i = 0; i <= 3; i++) document.getElementById('pm' + i).classList.toggle('active', i === phase);
+      document.getElementById('phaseBarFill').style.width = Math.min(100, (n / 200) * 100) + '%';
       const modeEl = document.getElementById('statMode');
-      if (phase === 0) { modeEl.textContent = 'GROQ ONLY'; modeEl.style.color = 'var(--muted)'; }
-      else if (phase === 1) { modeEl.textContent = 'GROQ + KNN'; modeEl.style.color = 'var(--accent2)'; }
-      else if (phase === 2) { modeEl.textContent = 'KNN PRIMARY'; modeEl.style.color = 'var(--learn)'; }
-      else { modeEl.textContent = 'KNN EXPERT'; modeEl.style.color = 'var(--accent)'; }
-
-      // Show export button at Phase 4
+      const eff = getPhase();
+      if (eff === 0) { modeEl.textContent = 'GROQ'; modeEl.style.color = 'var(--muted)'; }
+      else if (eff === 1) { modeEl.textContent = 'WKNN+G'; modeEl.style.color = 'var(--accent2)'; }
+      else if (eff === 2) { modeEl.textContent = 'WKNN'; modeEl.style.color = 'var(--learn)'; }
+      else { modeEl.textContent = 'EXPERT'; modeEl.style.color = 'var(--accent)'; }
       document.getElementById('exportBtn').classList.toggle('show', phase >= 3);
-
-      // Fallback badge wording
-      if (usingLocalFallback) {
-        document.getElementById('fallbackBadge').textContent = '⚡ LOCAL KNN';
-        document.getElementById('fallbackBadge').classList.add('show');
-      }
+      if (usingLocalFallback) { document.getElementById('fallbackBadge').textContent = '⚡ KNN'; document.getElementById('fallbackBadge').classList.add('show'); }
     }
 
     function flashLearnMsg(msg) {
       const el = document.getElementById('lastLearnMsg');
-      el.textContent = msg;
-      el.classList.add('flash');
+      el.textContent = msg; el.classList.add('flash');
       setTimeout(() => el.classList.remove('flash'), 1500);
     }
 
     /* ══════════════════════════════════════════════════════════
-       SMART DETECTION ROUTER
-       Decides whether to use Groq, KNN, or both based on phase
+       CHANGE 5 — PERFORMANCE MONITOR
+       Tracks per-task latency. Auto-throttles scan interval
+       if total local pipeline exceeds 50ms.
     ══════════════════════════════════════════════════════════ */
-    async function smartDetect(base64jpeg, canvas) {
-      const phase = getPhase();
+    function updatePerfHUD(totalMs) {
+      const chips = {
+        perfPose: perfPose, perfCrop: perfCrop,
+        perfVec: perfVec, perfKnn: perfKnn, perfTotal: totalMs
+      };
+      Object.entries(chips).forEach(([id, ms]) => {
+        const valEl = document.getElementById(id + 'Ms');
+        const chip = document.getElementById(id);
+        if (!valEl || !chip) return;
+        valEl.textContent = ms;
+        chip.classList.toggle('slow', ms > 30);
+        chip.classList.toggle('warn', ms > 15 && ms <= 30);
+      });
 
-      // Phase 0: GROQ ONLY
-      if (phase === 0) {
-        return await callGroqWithFallback(base64jpeg, canvas);
+      // Auto-throttle: if local pipeline exceeds budget, increase scan interval
+      const warnEl = document.getElementById('throttleWarn');
+      if (totalMs > PERF_THROTTLE_MS) {
+        groqInterval = Math.min(groqInterval + 1000, 10000);
+        const slider = document.getElementById('intervalSlider');
+        const secs = groqInterval / 1000;
+        if (slider) slider.value = secs;
+        document.getElementById('intervalVal').textContent = secs + 's';
+        warnEl.classList.add('show');
+        setTimeout(() => warnEl.classList.remove('show'), 3000);
       }
+    }
 
-      // Phase 1: ASSISTED — run both, Groq wins
+    /* ══ SMART DETECTION ROUTER ══ */
+    async function smartDetect(base64jpeg, canvas) {
+      const phase = getPhase(); // uses demotion-aware phase
+      if (phase === 0) return await callGroqWithFallback(base64jpeg, canvas);
       if (phase === 1) {
-        const [groqResult, knnResult] = await Promise.allSettled([
-          callGroqWithFallback(base64jpeg, canvas),
-          runKNNDetection(canvas)
-        ]);
-        const groq = groqResult.status === 'fulfilled' ? groqResult.value : null;
-        const knn = knnResult.status === 'fulfilled' ? knnResult.value : null;
+        const [gR, kR] = await Promise.allSettled([callGroqWithFallback(base64jpeg, canvas), runKNNDetection(canvas)]);
+        const groq = gR.status === 'fulfilled' ? gR.value : null;
+        const knn = kR.status === 'fulfilled' ? kR.value : null;
         if (groq && knn) showKNNComparison(groq, knn);
         return groq || knn;
       }
-
-      // Phase 2: SOLO — KNN is primary, use Groq only if KNN is uncertain
       if (phase === 2) {
         const knnResult = await runKNNDetection(canvas);
         if (knnResult && knnResult.confidence >= KNN_CONF_SOLO) {
-          // KNN is confident enough — skip Groq
           document.getElementById('confSource').textContent = 'KNN CONFIDENCE';
           document.getElementById('fallbackBadge').classList.add('show');
           showKNNOverlay(knnResult);
-          if (apiCallCount % 10 === 0) {
-            callGroqWithFallback(base64jpeg, canvas).then(g => { if (g) learnFromGroqResult(canvas, g); }).catch(() => { });
-          }
-          return { ...knnResult, itemName: knnResult.isThreat ? 'rod/threat' : 'safe', reason: `KNN classifier (${knnResult.k} neighbors)` };
-        } else {
-          // KNN uncertain — fall back to Groq
-          document.getElementById('confSource').textContent = 'GROQ CONFIDENCE (KNN Uncertain)';
-          return await callGroqWithFallback(base64jpeg, canvas);
+          if (apiCallCount % 10 === 0) callGroqWithFallback(base64jpeg, canvas).then(g => { if (g) learnFromGroqResult(canvas, g, lastPoseLandmarks); }).catch(() => { });
+          return { ...knnResult, itemName: knnResult.isThreat ? 'rod/threat' : 'safe', reason: `KNN weighted (${knnResult.k} neighbors, ${knnResult.topSimilarity}% top sim)` };
         }
+        document.getElementById('confSource').textContent = 'GROQ (KNN uncertain)';
+        return await callGroqWithFallback(base64jpeg, canvas);
       }
-
-      // Phase 3: EXPERT / VERIFICATION
       if (phase >= 3) {
         const knnResult = await runKNNDetection(canvas);
-
-        // FEATURE #1: First 10 attempts in Expert mode compare with Groq
         if (verificationCount < VERIFICATION_LIMIT) {
           verificationCount++;
           const groqResult = await callGroqWithFallback(base64jpeg, canvas);
           if (groqResult && knnResult) {
             const agree = groqResult.isThreat === knnResult.isThreat;
             showKNNComparison(groqResult, knnResult);
-            flashLearnMsg(`🔍 Verification ${verificationCount}/${VERIFICATION_LIMIT}: ${agree ? '✓ Match' : '⚡ Re-evaluating'}`);
-            if (!agree) {
-              // Retrain needed if KNN was wrong
-              learnFromGroqResult(canvas, groqResult);
-            }
+            flashLearnMsg(`🔍 Verify ${verificationCount}/${VERIFICATION_LIMIT}: ${agree ? '✓ Match' : '⚡ Re-evaluating'}`);
+            if (!agree) learnFromGroqResult(canvas, groqResult, lastPoseLandmarks);
           }
           return groqResult;
         }
-
-        // Normal Expert operation
         if (knnResult && knnResult.confidence >= KNN_CONF_SOLO) {
           document.getElementById('confSource').textContent = 'KNN EXPERT';
-          document.getElementById('fallbackBadge').classList.add('show');
           showKNNOverlay(knnResult);
-          return { ...knnResult, itemName: knnResult.isThreat ? 'rod/threat' : 'safe', reason: `KNN Expert Mode (${knnResult.k} neighbors)` };
-        } else {
-          // KNN confused — re-learn from Groq
-          document.getElementById('confSource').textContent = 'GROQ CONFIDENCE (KNN Confused)';
-          flashLearnMsg('🧠 KNN Confused — calling Groq for re-evaluation…');
-          return await callGroqWithFallback(base64jpeg, canvas);
+          return { ...knnResult, itemName: knnResult.isThreat ? 'rod/threat' : 'safe', reason: `KNN Expert (${knnResult.k} neighbors)` };
         }
+        document.getElementById('confSource').textContent = 'GROQ (KNN confused)';
+        flashLearnMsg('🧠 KNN confused — calling Groq…');
+        return await callGroqWithFallback(base64jpeg, canvas);
       }
     }
 
     async function runKNNDetection(canvas) {
+      const t0 = performance.now();
       const vec = await extractFeatures(canvas);
+      perfVec = Math.round(performance.now() - t0);
       return knnPredict(vec);
     }
 
-    function showKNNOverlay(knnResult) {
-      const overlay = document.getElementById('knnOverlay');
-      const text = document.getElementById('knnMatchText');
-      const fill = document.getElementById('knnMatchFill');
-      overlay.classList.add('show');
-      text.textContent = `KNN: ${knnResult.isThreat ? '⚠ threat' : '✓ safe'} — ${knnResult.confidence}% conf (${knnResult.k} neighbors)`;
-      fill.style.width = knnResult.confidence + '%';
-      fill.style.background = knnResult.isThreat ? 'var(--danger)' : 'var(--learn)';
+    function showKNNOverlay(r) {
+      const o = document.getElementById('knnOverlay'), t = document.getElementById('knnMatchText'), f = document.getElementById('knnMatchFill');
+      o.classList.add('show');
+      t.textContent = `KNN: ${r.isThreat ? '⚠ threat' : '✓ safe'} — ${r.confidence}% (${r.k} neighbors, top sim ${r.topSimilarity}%)`;
+      f.style.width = r.confidence + '%'; f.style.background = r.isThreat ? 'var(--danger)' : 'var(--learn)';
     }
 
     function showKNNComparison(groq, knn) {
-      const overlay = document.getElementById('knnOverlay');
-      const text = document.getElementById('knnMatchText');
-      const fill = document.getElementById('knnMatchFill');
+      const o = document.getElementById('knnOverlay'), t = document.getElementById('knnMatchText'), f = document.getElementById('knnMatchFill');
       const agree = groq.isThreat === knn.isThreat;
-      overlay.classList.add('show');
-      text.textContent = `KNN: ${knn.isThreat ? '⚠' : '✓'} ${knn.confidence}% | Groq: ${groq.isThreat ? '⚠' : '✓'} ${groq.confidence}% | ${agree ? '✓ agree' : '⚡ differ'}`;
-      fill.style.width = knn.confidence + '%';
-      fill.style.background = agree ? 'var(--learn)' : 'var(--warn)';
+      o.classList.add('show');
+      t.textContent = `WKNN:${knn.isThreat ? '⚠' : '✓'} ${knn.confidence}% | Groq:${groq.isThreat ? '⚠' : '✓'} ${groq.confidence}% | ${agree ? '✓ agree' : '⚡ differ'}`;
+      f.style.width = knn.confidence + '%'; f.style.background = agree ? 'var(--learn)' : 'var(--warn)';
     }
 
-    /* ══════════════════════════════════════════════════════════
-       GROQ API CALL WITH FALLBACK + TEACHING
-    ══════════════════════════════════════════════════════════ */
-    async function callGroqWithFallback(base64jpeg, canvas) {
-      const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('Groq timeout (8s)')), 8000)
-      );
-
-      // Check if we should skip Groq (in full fallback mode)
-      if (usingLocalFallback && getPhase() >= 1) {
-        const knnResult = await runKNNDetection(canvas);
-        if (knnResult) return { ...knnResult, itemName: knnResult.isThreat ? 'rod/threat' : 'safe', reason: `KNN fallback (Groq unavailable)` };
-      }
-
-      try {
-        document.getElementById('thinkingLabel').textContent = 'Groq Vision analyzing…';
-        const result = await Promise.race([callGroqVision(base64jpeg), timeoutPromise]);
-        groqFailStreak = 0;
-        usingLocalFallback = false;
-        document.getElementById('fallbackBadge').classList.remove('show');
-        // ★ TEACH the KNN from this Groq result
-        learnFromGroqResult(canvas, result).catch(() => { });
-        return result;
-      } catch (err) {
-        groqFailStreak++;
-        if (groqFailStreak >= FALLBACK_THRESHOLD) {
-          usingLocalFallback = true;
-          document.getElementById('fallbackBadge').classList.add('show');
-          flashLearnMsg(`⚡ Groq failed (${err.message}) — using KNN`);
-        }
-        // Try KNN as recovery
-        const knnResult = await runKNNDetection(canvas).catch(() => null);
-        if (knnResult) {
-          return { ...knnResult, itemName: knnResult.isThreat ? 'rod/threat' : 'safe', reason: `KNN fallback: ${err.message}` };
-        }
-        throw err;
-      }
-    }
-
-    /* ══════════════════════════════════════════════════════════
-       GROQ VISION — OCCLUSION-AWARE PROMPT (from v2)
-    ══════════════════════════════════════════════════════════ */
+    /* ══ GROQ API ══ */
     const DETECTION_PROMPT = `You are a security surveillance AI specialized in detecting weapons and threatening objects.
-
-Analyze this image and identify what the person(s) in the image are holding in their hands.
-
-CATEGORIES:
-1. THREAT: Rods, sticks, bats, poles, knives, guns, rifles, or any elongated rigid objects being gripped.
-2. SAFE: Phones, bottles, umbrellas, bags, books, or nothing.
-
-DETECTION RULES:
-1. The object must be physically GRIPPED or HELD.
-2. OCCLUSION: If part of the object is hidden behind the body or clothing, it still counts. Look for context clues like grip posture and shadows.
-3. Identify if the object is a THREAT or SAFE.
-4. Specifically identify if it is a "ROD", "KNIFE", "GUN", or a specific safe object like "PHONE".
-5. If no person or object is visible, set is_threat to false and item_name to "none".
-
-Respond ONLY with this exact JSON:
-{"is_threat":true_or_false,"object_type":"rod|knife|gun|safe_item|none","item_name":"specific name","confidence":0_to_100,"reason":"one concise sentence"}`;
+Analyze this image and identify what the person(s) are holding in their hands.
+CATEGORIES: 1. THREAT: Rods, sticks, bats, poles, knives, guns, or any elongated rigid objects being gripped. 2. SAFE: Phones, bottles, umbrellas, bags, books, or nothing.
+RULES: Object must be GRIPPED. If partially hidden behind body/clothing, still counts — check grip posture and shadows. Identify THREAT or SAFE and the specific item name.
+Respond ONLY with JSON: {"is_threat":true_or_false,"object_type":"rod|knife|gun|safe_item|none","item_name":"specific name","confidence":0_to_100,"reason":"one sentence"}`;
 
     async function callGroqVision(base64jpeg) {
       const useDirect = !!(GROQ_API_KEY);
       const url = useDirect ? 'https://api.groq.com/openai/v1/chat/completions' : PROXY_URL;
       const headers = { 'Content-Type': 'application/json' };
       if (useDirect) headers['Authorization'] = `Bearer ${GROQ_API_KEY}`;
-
       const t0 = Date.now();
       const res = await fetch(url, {
-        method: 'POST', headers,
-        body: JSON.stringify({
+        method: 'POST', headers, body: JSON.stringify({
           model: GROQ_MODEL,
-          messages: [{
-            role: 'user', content: [
-              { type: 'text', text: DETECTION_PROMPT },
-              { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${base64jpeg}` } }
-            ]
-          }],
+          messages: [{ role: 'user', content: [{ type: 'text', text: DETECTION_PROMPT }, { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${base64jpeg}` } }] }],
           temperature: 0.05, max_tokens: 150
         })
       });
-
       document.getElementById('apiLatency').textContent = (Date.now() - t0) + 'ms';
-      if (!res.ok) {
-        let msg = 'HTTP ' + res.status;
-        try { const e = await res.json(); msg = e?.error?.message || msg; } catch (_) { }
-        throw new Error(msg);
-      }
-
+      if (!res.ok) { let m = 'HTTP ' + res.status; try { const e = await res.json(); m = e?.error?.message || m; } catch (_) { } throw new Error(m); }
       const data = await res.json();
-      const rawText = data?.choices?.[0]?.message?.content || '{}';
-      const cleaned = rawText.replace(/```json|```/g, '').trim();
+      const raw = data?.choices?.[0]?.message?.content || '{}';
+      const cleaned = raw.replace(/```json|```/g, '').trim();
       let parsed;
-      try { parsed = JSON.parse(cleaned); }
-      catch { throw new Error('Bad JSON: ' + cleaned.slice(0, 80)); }
-
+      try { parsed = JSON.parse(cleaned); } catch { throw new Error('Bad JSON: ' + cleaned.slice(0, 80)); }
       apiCallCount++;
       document.getElementById('apiCalls').textContent = apiCallCount;
-
-      return {
-        isThreat: !!parsed.is_threat,
-        itemName: String(parsed.item_name || 'none'),
-        confidence: Math.min(100, Math.max(0, Number(parsed.confidence) || 0)),
-        reason: String(parsed.reason || ''),
-        source: 'groq'
-      };
+      return { isThreat: !!parsed.is_threat, itemName: String(parsed.item_name || 'none'), confidence: Math.min(100, Math.max(0, Number(parsed.confidence) || 0)), reason: String(parsed.reason || ''), source: 'groq' };
     }
 
-    /* ══════════════════════════════════════════════════════════
-       DATASET EXPORT
-    ══════════════════════════════════════════════════════════ */
-    function exportDataset() {
-      const dataset = knnExamples.map((ex, i) => ({
-        id: i,
-        label: ex.label,
-        label_name: ex.label === 1 ? 'threat' : 'safe',
-        item_name: ex.itemName,
-        confidence: ex.confidence,
-        source: ex.source,
-        timestamp: ex.timestamp,
-        feature_vector: Array.from(ex.vector).slice(0, 64) // truncated for file size
-      }));
-      const meta = {
-        app: 'RodGuard AI v3',
-        university: 'Vishwakarma University',
-        total_examples: dataset.length,
-        threats: dataset.filter(d => d.label === 1).length,
-        safe: dataset.filter(d => d.label === 0).length,
-        accuracy: accuracyHistory[accuracyHistory.length - 1] || null,
-        exported_at: new Date().toISOString(),
-        note: 'Feature vectors truncated to 64 dims in this export. Full 1280-dim vectors available in-memory.'
-      };
-
-      const blob = new Blob([JSON.stringify({ meta, dataset }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `rodguard-dataset-${Date.now()}.json`;
-      a.click();
+    async function callGroqWithFallback(base64jpeg, canvas) {
+      const timeout = new Promise((_, r) => setTimeout(() => r(new Error('Groq timeout (8s)')), 8000));
+      if (usingLocalFallback && getPhase() >= 1) {
+        const knn = await runKNNDetection(canvas);
+        if (knn) return { ...knn, itemName: knn.isThreat ? 'rod/threat' : 'safe', reason: 'KNN fallback (Groq unavailable)' };
+      }
+      try {
+        document.getElementById('thinkingLabel').textContent = 'Groq Vision analyzing…';
+        const result = await Promise.race([callGroqVision(base64jpeg), timeout]);
+        groqFailStreak = 0; usingLocalFallback = false;
+        document.getElementById('fallbackBadge').classList.remove('show');
+        learnFromGroqResult(canvas, result, lastPoseLandmarks).catch(() => { });
+        return result;
+      } catch (err) {
+        groqFailStreak++;
+        if (groqFailStreak >= FALLBACK_THRESHOLD) { usingLocalFallback = true; document.getElementById('fallbackBadge').classList.add('show'); flashLearnMsg(`⚡ Groq failed — using KNN`); }
+        const knn = await runKNNDetection(canvas).catch(() => null);
+        if (knn) return { ...knn, itemName: knn.isThreat ? 'rod/threat' : 'safe', reason: `KNN fallback: ${err.message}` };
+        throw err;
+      }
     }
 
-    /* ══════════════════════════════════════════════════════════
-       STATUS + UI HELPERS
-    ══════════════════════════════════════════════════════════ */
-    function setStatus(state, label) {
-      const pill = document.getElementById('statusPill');
-      const txt = document.getElementById('statusText');
-      pill.className = 'status-pill' + (state ? ' ' + state : '');
-      const map = { ready: 'Ready', active: 'Live', analyzing: 'Analyzing…', danger: 'Alert!' };
-      txt.textContent = label || map[state] || 'Offline';
+    /* ══ LEARN FROM GROQ — now stores landmarks (CHANGE 3) ══ */
+    function generateSyntheticNoise(vec) {
+      const noisy = new Float32Array(vec.length);
+      for (let i = 0; i < vec.length; i++) {
+        // Injects +/- 3% mathematical noise to broaden KNN search neighborhood
+        noisy[i] = vec[i] + (Math.random() - 0.5) * 0.06;
+      }
+      return noisy;
     }
 
-    function switchMode(mode) {
-      currentMode = mode;
-      ['live', 'image', 'data'].forEach(m => {
-        const panel = document.getElementById(m + 'Panel');
-        const tab = document.getElementById('tab' + m.charAt(0).toUpperCase() + m.slice(1));
-        if (panel) panel.classList.toggle('active', mode === m);
-        if (tab) tab.classList.toggle('active', mode === m);
+    async function learnFromGroqResult(canvas, groqResult, landmarks) {
+      if (!mobilenetModel) return;
+      const vec = await extractFeatures(canvas);
+      if (!vec) return;
+      const label = groqResult.isThreat ? 1 : 0;
+
+      const createEx = (v, isSynth = false) => ({
+        vector: v, label,
+        confidence: groqResult.confidence,
+        itemName: groqResult.itemName + (isSynth ? ' (synth)' : ''),
+        landmarks: landmarks || null,
+        source: isSynth ? 'synthetic' : 'groq',
+        timestamp: Date.now()
       });
-      if (mode === 'data') renderDataExplorer();
-    }
 
-    /* ══════════════════════════════════════════════════════════
-       DATA EXPLORER RENDERER
-    ══════════════════════════════════════════════════════════ */
-    function renderDataExplorer() {
-      const list = document.getElementById('dataList');
-      if (!knnExamples.length) {
-        list.innerHTML = '<div class="empty-state">No examples learned yet. Start scanning!</div>';
-        return;
+      const ex = createEx(vec);
+      knnExamples.push(ex);
+      await saveToDB(ex).catch(console.error);
+
+      // CHANGE: Synthetic Over-sampling for rare threats
+      if (groqResult.isThreat) {
+        for (let i = 0; i < 2; i++) {
+          const sEx = createEx(generateSyntheticNoise(vec), true);
+          knnExamples.push(sEx);
+          await saveToDB(sEx).catch(console.error);
+        }
       }
 
-      list.innerHTML = knnExamples.slice().reverse().map(ex => `
-        <div class="data-item">
-          <div class="data-info">
-            <span class="data-tag ${ex.label === 1 ? 'threat' : 'safe'}">${ex.label === 1 ? 'Threat' : 'Safe'}</span>
-            <div>
-              <div style="font-weight:700">${ex.itemName.toUpperCase()}</div>
-              <div class="data-meta">${new Date(ex.timestamp).toLocaleTimeString()} · Conf: ${ex.confidence}%</div>
-            </div>
-          </div>
-          <div class="data-actions">
-            <button class="data-btn" onclick="deleteExample(${ex.id})" title="Delete Example">✕</button>
-          </div>
-        </div>
-      `).join('');
-    }
+      updateAccuracy();
+      updateLearningUI();
+      flashLearnMsg(`🧠 Learned: ${groqResult.itemName}${groqResult.isThreat ? ' +2 synth' : ''} — ${knnExamples.length} total`);
+      document.getElementById('learnPanel').classList.add('learn-flash');
+      setTimeout(() => document.getElementById('learnPanel').classList.remove('learn-flash'), 600);
 
-    async function deleteExample(id) {
-      if (!confirm('Delete this learned example?')) return;
-      try {
-        await deleteFromDB(id);
-        knnExamples = knnExamples.filter(ex => ex.id !== id);
-        updateLearningUI();
-        updateAccuracy();
-        renderDataExplorer();
-        flashLearnMsg('🗑 Example deleted');
-      } catch (e) {
-        alert('Delete failed: ' + e.message);
+      if (getRawPhase() === 3 && knnExamples.length === 100) {
+        flashLearnMsg('🔬 Entering Phase 4 — running full LOOCV…');
+        setTimeout(runFullLOOCV, 500);
       }
     }
 
-    async function clearAllData() {
-      if (!confirm('WIPE ENTIRE DATASET? This cannot be undone.')) return;
-      try {
-        await clearDB();
-        knnExamples = [];
-        accuracyHistory = [];
-        updateLearningUI();
-        document.getElementById('accVal').textContent = '—';
-        document.getElementById('statAcc').textContent = '—';
-        renderDataExplorer();
-        flashLearnMsg('💀 Dataset wiped clean');
-      } catch (e) {
-        alert('Clear failed: ' + e.message);
-      }
-    }
-
-    function updateConfBar(fillId, pctId, containerId, score, isThreat) {
-      document.getElementById(containerId).style.display = 'block';
-      const fill = document.getElementById(fillId);
-      fill.style.width = score + '%';
-      fill.style.background = isThreat ? '#ff4757' : (score > 60 ? '#00e5a0' : '#ffa502');
-      document.getElementById(pctId).textContent = Math.round(score) + '%';
-    }
-
-    /* ══════════════════════════════════════════════════════════
-       HAND CROP (from v2)
-    ══════════════════════════════════════════════════════════ */
-    function cropHandRegion(sourceCanvas, landmarks) {
-      const W = sourceCanvas.width, H = sourceCanvas.height;
-      const pts = [11, 12, 13, 14, 15, 16]
-        .map(i => landmarks && landmarks[i])
-        .filter(lm => lm && lm.visibility > 0.4);
-      if (pts.length < 2) return sourceCanvas;
-
-      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-      pts.forEach(lm => { minX = Math.min(minX, lm.x); maxX = Math.max(maxX, lm.x); minY = Math.min(minY, lm.y); maxY = Math.max(maxY, lm.y); });
-
-      const bw = (maxX - minX) * CROP_PADDING_FACTOR, bh = (maxY - minY) * CROP_PADDING_FACTOR;
-      const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
-      const halfW = Math.max(bw / 2, CROP_MIN_FRAC / 2), halfH = Math.max(bh / 2, CROP_MIN_FRAC / 2);
-
-      let x1 = Math.max(0, (cx - halfW) * W), y1 = Math.max(0, (cy - halfH) * H);
-      let x2 = Math.min(W, (cx + halfW) * W), y2 = Math.min(H, (cy + halfH) * H);
-      const cropW = Math.round(x2 - x1), cropH = Math.round(y2 - y1);
-      if (cropW < 32 || cropH < 32) return sourceCanvas;
-
-      const crop = document.createElement('canvas');
-      crop.width = cropW; crop.height = cropH;
-      crop.getContext('2d').drawImage(sourceCanvas, x1, y1, cropW, cropH, 0, 0, cropW, cropH);
-
-      debugCanvas.width = 96; debugCanvas.height = 96;
-      debugCtx.drawImage(crop, 0, 0, 96, 96);
-      debugCanvas.classList.add('show');
-
-      liveCtx.strokeStyle = 'rgba(0,196,255,.6)'; liveCtx.lineWidth = 1.5;
-      liveCtx.setLineDash([4, 3]); liveCtx.strokeRect(x1, y1, cropW, cropH); liveCtx.setLineDash([]);
-      return crop;
-    }
-
+    /* ══ CANVAS HELPERS ══ */
     function canvasToBase64(canvas, quality = 0.82) {
       const MAX = 512, scale = Math.min(1, MAX / Math.max(canvas.width, canvas.height));
       const w = Math.round(canvas.width * scale), h = Math.round(canvas.height * scale);
@@ -2097,9 +2311,31 @@ Respond ONLY with this exact JSON:
       return tmp.toDataURL('image/jpeg', quality).split(',')[1];
     }
 
-    /* ══════════════════════════════════════════════════════════
-       SKELETON DRAWING
-    ══════════════════════════════════════════════════════════ */
+    function cropHandRegion(sourceCanvas, landmarks) {
+      const t0 = performance.now();
+      const W = sourceCanvas.width, H = sourceCanvas.height;
+      const pts = [11, 12, 13, 14, 15, 16].map(i => landmarks && landmarks[i]).filter(lm => lm && lm.visibility > 0.4);
+      if (pts.length < 2) { perfCrop = Math.round(performance.now() - t0); return sourceCanvas; }
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      pts.forEach(lm => { minX = Math.min(minX, lm.x); maxX = Math.max(maxX, lm.x); minY = Math.min(minY, lm.y); maxY = Math.max(maxY, lm.y); });
+      const bw = (maxX - minX) * CROP_PADDING_FACTOR, bh = (maxY - minY) * CROP_PADDING_FACTOR;
+      const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+      const hw = Math.max(bw / 2, CROP_MIN_FRAC / 2), hh = Math.max(bh / 2, CROP_MIN_FRAC / 2);
+      const x1 = Math.max(0, (cx - hw) * W), y1 = Math.max(0, (cy - hh) * H);
+      const x2 = Math.min(W, (cx + hw) * W), y2 = Math.min(H, (cy + hh) * H);
+      const cw = Math.round(x2 - x1), ch = Math.round(y2 - y1);
+      if (cw < 32 || ch < 32) { perfCrop = Math.round(performance.now() - t0); return sourceCanvas; }
+      const crop = document.createElement('canvas'); crop.width = cw; crop.height = ch;
+      crop.getContext('2d').drawImage(sourceCanvas, x1, y1, cw, ch, 0, 0, cw, ch);
+      debugCanvas.width = 96; debugCanvas.height = 96; debugCtx.drawImage(crop, 0, 0, 96, 96);
+      debugCanvas.classList.add('show');
+      liveCtx.strokeStyle = 'rgba(0,196,255,.6)'; liveCtx.lineWidth = 1.5; liveCtx.setLineDash([4, 3]);
+      liveCtx.strokeRect(x1, y1, cw, ch); liveCtx.setLineDash([]);
+      perfCrop = Math.round(performance.now() - t0);
+      return crop;
+    }
+
+    /* ══ SKELETON DRAWING ══ */
     function drawSkeleton(ctx, landmarks, W, H, isThreat) {
       if (!landmarks || landmarks.length < 17) return;
       const conns = [[11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24], [15, 17], [15, 19], [16, 18], [16, 20]];
@@ -2111,8 +2347,7 @@ Respond ONLY with this exact JSON:
       });
       [11, 12, 13, 14, 15, 16, 19, 20].forEach(i => {
         const lm = landmarks[i]; if (!lm || lm.visibility < .4) return;
-        ctx.beginPath(); ctx.arc(lm.x * W, lm.y * H, 5, 0, Math.PI * 2);
-        ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.beginPath(); ctx.arc(lm.x * W, lm.y * H, 5, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
       });
       if (isThreat) {
         const lW = landmarks[15], rW = landmarks[16];
@@ -2125,37 +2360,50 @@ Respond ONLY with this exact JSON:
       }
     }
 
-    /* ══════════════════════════════════════════════════════════
-       TEMPORAL SMOOTHING (from v2)
-    ══════════════════════════════════════════════════════════ */
-    function applyTemporalSmoothing(isThreat, itemName, confidence) {
+    /* ══ TEMPORAL SMOOTHING ══ */
+    function applyTemporalSmoothing(isThreat, confidence) {
       const passes = isThreat && (confidence >= confThreshold);
       if (passes) { confirmCount = Math.min(confirmCount + 1, CONFIRM_FRAMES_NEEDED); clearCount = 0; }
       else { clearCount = Math.min(clearCount + 1, CLEAR_FRAMES_NEEDED); confirmCount = 0; }
-
       const badge = document.getElementById('confirmBadge');
-      if (passes && confirmCount < CONFIRM_FRAMES_NEEDED) {
-        badge.textContent = `⏳ ${confirmCount}/${CONFIRM_FRAMES_NEEDED}`; badge.classList.add('show');
-      } else { badge.classList.remove('show'); }
-
+      if (passes && confirmCount < CONFIRM_FRAMES_NEEDED) { badge.textContent = `⏳ ${confirmCount}/${CONFIRM_FRAMES_NEEDED}`; badge.classList.add('show'); }
+      else { badge.classList.remove('show'); }
       if (!liveRodState && confirmCount >= CONFIRM_FRAMES_NEEDED) return true;
       if (liveRodState && clearCount >= CLEAR_FRAMES_NEEDED) return false;
       return liveRodState;
     }
 
-    /* ══════════════════════════════════════════════════════════
-       APPLY DETECTION RESULT TO LIVE UI
-    ══════════════════════════════════════════════════════════ */
+    /* ══ CONFIDENCE BAR ══ */
+    function updateConfBar(fillId, pctId, containerId, score, isThreat) {
+      document.getElementById(containerId).style.display = 'block';
+      const fill = document.getElementById(fillId);
+      fill.style.width = score + '%'; fill.style.background = isThreat ? '#ff4757' : score > 60 ? '#00e5a0' : '#ffa502';
+      document.getElementById(pctId).textContent = Math.round(score) + '%';
+    }
+
+    /* ══ APPLY LIVE RESULT — now includes grip gate (CHANGE 3) ══ */
     function applyLiveResult({ isThreat, itemName, confidence, reason, source }) {
       updateConfBar('liveConfFill', 'liveConfPct', 'liveConfBar', confidence, isThreat);
       const rbox = document.getElementById('liveReasoning');
-      const sourceLabel = source === 'knn' ? '[KNN]' : '[Groq]';
-      rbox.textContent = `${sourceLabel} 💬 ${reason}`; rbox.classList.add('show');
+      rbox.textContent = `[${source === 'knn' ? 'WKNN' : 'Groq'}] 💬 ${reason}`; rbox.classList.add('show');
       document.getElementById('detScore').textContent = Math.round(confidence) + '%';
 
-      const confirmedThreat = applyTemporalSmoothing(isThreat, itemName, confidence);
-      if (confirmedThreat !== liveRodState) {
-        liveRodState = confirmedThreat;
+      // CHANGE 3: grip geometry gate — suppress alert if open-hand geometry detected
+      let gripSuppressed = false;
+      if (isThreat && lastPoseLandmarks) {
+        const grip = checkGripGeometry(lastPoseLandmarks);
+        if (!grip.isGripping) {
+          gripSuppressed = true;
+          document.getElementById('gripOverlay').classList.add('show');
+          setTimeout(() => document.getElementById('gripOverlay').classList.remove('show'), 2500);
+          flashLearnMsg(`🤚 Alert suppressed: ${grip.reason}`);
+        }
+      }
+
+      const effectivelyThreat = isThreat && !gripSuppressed;
+      const confirmed = applyTemporalSmoothing(effectivelyThreat, confidence);
+      if (confirmed !== liveRodState) {
+        liveRodState = confirmed;
         if (liveRodState) { alertCount++; document.getElementById('alertCount').textContent = alertCount; }
       }
 
@@ -2174,7 +2422,7 @@ Respond ONLY with this exact JSON:
         setStatus('active');
       } else {
         badge.className = 'det-badge safe'; icon.textContent = '👤';
-        val.textContent = 'No threat detected'; val.className = 'det-badge-value safe-text';
+        val.textContent = gripSuppressed ? 'Suppressed (open hand)' : 'No threat detected'; val.className = 'det-badge-value safe-text';
         document.getElementById('liveAlert').className = 'alert-overlay no-rod';
         document.getElementById('liveAlert').textContent = '✓ No threat';
         setStatus('active');
@@ -2188,35 +2436,33 @@ Respond ONLY with this exact JSON:
       return (diff / kp.length) > 0.015;
     }
 
-    /* ══════════════════════════════════════════════════════════
-       LIVE MEDIAPIPE CALLBACK
-    ══════════════════════════════════════════════════════════ */
+    /* ══ MEDIAPIPE CALLBACK ══ */
     function onLiveResults(results) {
+      const tPoseEnd = performance.now();
       const W = liveCanvas.width, H = liveCanvas.height;
       liveCtx.save(); liveCtx.clearRect(0, 0, W, H);
       if (results.image) { liveCtx.drawImage(results.image, 0, 0, W, H); liveCtx.fillStyle = 'rgba(0,0,0,.22)'; liveCtx.fillRect(0, 0, W, H); }
-
       const now = Date.now();
       fpsArr.push(Math.round(1000 / Math.max(1, now - lastFrameTime)));
       if (fpsArr.length > 10) fpsArr.shift();
       document.getElementById('fpsVal').textContent = Math.round(fpsArr.reduce((a, b) => a + b, 0) / fpsArr.length) + ' fps';
       lastFrameTime = now;
-
       const personVisible = !!(results.poseLandmarks?.length > 0);
       if (personVisible) {
         const avgVis = results.poseLandmarks.reduce((s, l) => s + (l.visibility || 0), 0) / results.poseLandmarks.length;
         document.getElementById('poseConf').textContent = Math.round(avgVis * 100) + '%';
         drawSkeleton(liveCtx, results.poseLandmarks, W, H, liveRodState);
+        lastPoseLandmarks = results.poseLandmarks; // CHANGE 3: cache for grip gate
       } else {
-        liveCtx.font = '13px monospace'; liveCtx.fillStyle = 'rgba(255,255,255,.3)';
-        liveCtx.textAlign = 'center'; liveCtx.fillText('No person in frame', W / 2, H / 2);
+        liveCtx.font = '13px monospace'; liveCtx.fillStyle = 'rgba(255,255,255,.3)'; liveCtx.textAlign = 'center'; liveCtx.fillText('No person in frame', W / 2, H / 2);
         document.getElementById('liveAlert').className = 'alert-overlay';
         document.getElementById('knnOverlay').classList.remove('show');
-        confirmCount = 0; clearCount = 0; liveRodState = false;
-        debugCanvas.classList.remove('show');
-        setStatus('active');
+        confirmCount = 0; clearCount = 0; liveRodState = false; lastPoseLandmarks = null;
+        debugCanvas.classList.remove('show'); setStatus('active');
       }
       liveCtx.restore();
+      // CHANGE 5: pose timing
+      perfPose = Math.round(tPoseEnd - (window._poseStart || tPoseEnd));
 
       const shouldScan = personVisible && hasDrasticChange(results.poseLandmarks);
       if (!groqInFlight && isRunning && (now - lastGroqCall) >= groqInterval && shouldScan) {
@@ -2224,24 +2470,22 @@ Respond ONLY with this exact JSON:
         lastLandmarks = JSON.parse(JSON.stringify(results.poseLandmarks));
         groqInFlight = true;
         document.getElementById('liveThinking').classList.add('show');
-
+        const t0local = performance.now();
         const cropCanvas = cropHandRegion(liveCanvas, results.poseLandmarks);
         const b64 = canvasToBase64(cropCanvas);
-
-        // Use smart router instead of direct Groq call
         smartDetect(b64, cropCanvas)
-          .then(r => { if (r) applyLiveResult(r); })
-          .catch(err => {
-            const rb = document.getElementById('liveReasoning');
-            rb.textContent = '⚠ Detection error: ' + err.message; rb.classList.add('show');
+          .then(r => {
+            if (r) applyLiveResult(r);
+            // CHANGE 5: update perf HUD with total local latency
+            const totalLocal = Math.round(performance.now() - t0local);
+            updatePerfHUD(totalLocal);
           })
+          .catch(err => { const rb = document.getElementById('liveReasoning'); rb.textContent = '⚠ Detection error: ' + err.message; rb.classList.add('show'); })
           .finally(() => { groqInFlight = false; document.getElementById('liveThinking').classList.remove('show'); });
       }
     }
 
-    /* ══════════════════════════════════════════════════════════
-       CAMERA CONTROLS
-    ══════════════════════════════════════════════════════════ */
+    /* ══ CAMERA CONTROLS ══ */
     async function startCamera() {
       if (typeof Pose === 'undefined') { alert('MediaPipe still loading…'); return; }
       try {
@@ -2249,24 +2493,23 @@ Respond ONLY with this exact JSON:
         stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode, width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
         videoEl.srcObject = stream; videoEl.style.display = 'block';
         document.getElementById('livePlaceholder').style.display = 'none';
-        document.getElementById('startBtn').disabled = true;
-        document.getElementById('stopBtn').disabled = false;
-        isRunning = true; liveRodState = false; lastGroqCall = 0; confirmCount = 0; clearCount = 0;
+        document.getElementById('startBtn').disabled = true; document.getElementById('stopBtn').disabled = false;
+        isRunning = true; liveRodState = false; lastGroqCall = 0; confirmCount = 0; clearCount = 0; lastPoseLandmarks = null;
         setStatus('active');
-
         const mirror = facingMode === 'user' ? 'scaleX(-1)' : 'scaleX(1)';
         videoEl.style.transform = mirror; liveCanvas.style.transform = mirror;
-
         if (!livePose) {
           livePose = new Pose({ locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/pose/${f}` });
           livePose.setOptions({ modelComplexity: 1, smoothLandmarks: true, enableSegmentation: false, minDetectionConfidence: .5, minTrackingConfidence: .5 });
           livePose.onResults(onLiveResults);
         }
-
         async function frameLoop() {
           if (!isRunning) return;
           liveCanvas.width = videoEl.videoWidth || 640; liveCanvas.height = videoEl.videoHeight || 480;
-          if (videoEl.readyState === 4) await livePose.send({ image: videoEl });
+          if (videoEl.readyState === 4) {
+            window._poseStart = performance.now(); // CHANGE 5: timing marker
+            await livePose.send({ image: videoEl });
+          }
           animationId = requestAnimationFrame(frameLoop);
         }
         animationId = requestAnimationFrame(frameLoop);
@@ -2286,17 +2529,110 @@ Respond ONLY with this exact JSON:
       document.getElementById('liveReasoning').classList.remove('show');
       document.getElementById('confirmBadge').classList.remove('show');
       document.getElementById('knnOverlay').classList.remove('show');
+      document.getElementById('gripOverlay').classList.remove('show');
       debugCanvas.classList.remove('show');
       liveCtx.clearRect(0, 0, liveCanvas.width, liveCanvas.height);
-      confirmCount = 0; clearCount = 0; liveRodState = false;
+      confirmCount = 0; clearCount = 0; liveRodState = false; lastPoseLandmarks = null;
       setStatus('ready');
     }
 
     async function flipCamera() { facingMode = facingMode === 'user' ? 'environment' : 'user'; if (isRunning) { stopCamera(); await startCamera(); } }
 
+    /* ══ STATUS + MODE ══ */
+    function setStatus(state, label) {
+      const pill = document.getElementById('statusPill'), txt = document.getElementById('statusText');
+      pill.className = 'status-pill' + (state ? ' ' + state : '');
+      const map = { ready: 'Ready', active: 'Live', analyzing: 'Analyzing…', danger: 'Alert!' };
+      txt.textContent = label || map[state] || 'Offline';
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      ['live', 'image', 'data'].forEach(m => {
+        const panel = document.getElementById(m + 'Panel');
+        const tab = document.getElementById('tab' + m.charAt(0).toUpperCase() + m.slice(1));
+        if (panel) panel.classList.toggle('active', mode === m);
+        if (tab) tab.classList.toggle('active', mode === m);
+      });
+      if (mode === 'data') renderDataExplorer();
+    }
+
     /* ══════════════════════════════════════════════════════════
-       IMAGE UPLOAD
+       CHANGE 6 — DATA EXPLORER WITH RELABEL + CONFUSED HIGHLIGHT
+       "Relabel" button flips label and updates IndexedDB.
+       Confused vectors (from LOOCV) shown with orange highlight.
     ══════════════════════════════════════════════════════════ */
+    function renderDataExplorer() {
+      const list = document.getElementById('dataList');
+      if (!knnExamples.length) { list.innerHTML = '<div class="empty-state">No examples learned yet. Start scanning!</div>'; return; }
+      list.innerHTML = knnExamples.slice().reverse().map(ex => {
+        const isConfused = confusedIds.has(ex.id);
+        const tagClass = isConfused ? 'confused' : (ex.label === 1 ? 'threat' : 'safe');
+        const tagText = isConfused ? '⚠ Confused' : (ex.label === 1 ? 'Threat' : 'Safe');
+        const itemClass = isConfused ? 'data-item confused' : 'data-item';
+        const newLabel = ex.label === 1 ? 0 : 1;
+        const newLabelName = ex.label === 1 ? 'Safe' : 'Threat';
+        return `
+    <div class="${itemClass}" id="item-${ex.id}">
+      <div class="data-info">
+        <span class="data-tag ${tagClass}">${tagText}</span>
+        <div>
+          <div style="font-weight:700">${ex.itemName.toUpperCase()}</div>
+          <div class="data-meta">${new Date(ex.timestamp).toLocaleTimeString()} · Conf: ${ex.confidence}%${isConfused ? ' · LOOCV confused' : ''}</div>
+        </div>
+      </div>
+      <div class="data-actions">
+        <button class="data-btn relabel" onclick="relabelExample(${ex.id},${newLabel},'${newLabelName}')" title="Correct label to ${newLabelName}">✎ →${newLabelName}</button>
+        <button class="data-btn" onclick="deleteExample(${ex.id})" title="Delete">✕</button>
+      </div>
+    </div>`;
+      }).join('');
+    }
+
+    async function relabelExample(id, newLabel, newLabelName) {
+      try {
+        await updateLabelInDB(id, newLabel);
+        const ex = knnExamples.find(e => e.id === id);
+        if (ex) {
+          ex.label = newLabel;
+          confusedIds.delete(id); // relabeled vectors are no longer confused
+          updateAccuracy(); updateLearningUI(); renderDataExplorer();
+          flashLearnMsg(`✎ Relabeled → ${newLabelName} (hard negative training)`);
+        }
+      } catch (e) { alert('Relabel failed: ' + e.message); }
+    }
+
+    async function deleteExample(id) {
+      if (!confirm('Delete this example?')) return;
+      try {
+        await deleteFromDB(id);
+        knnExamples = knnExamples.filter(e => e.id !== id);
+        confusedIds.delete(id);
+        updateAccuracy(); updateLearningUI(); renderDataExplorer();
+        flashLearnMsg('🗑 Example deleted');
+      } catch (e) { alert('Delete failed: ' + e.message); }
+    }
+
+    async function clearAllData() {
+      if (!confirm('WIPE ENTIRE DATASET? Cannot be undone.')) return;
+      try {
+        await clearDB();
+        knnExamples = []; accuracyHistory = []; f1History = []; confusedIds.clear(); phaseDemoted = false;
+        updateLearningUI();
+        document.getElementById('accVal').textContent = '—';
+        document.getElementById('statAcc').textContent = '—';
+        document.getElementById('statF1').textContent = '—';
+        document.getElementById('statConfused').textContent = '0';
+        document.getElementById('f1BarFill').style.width = '0%';
+        document.getElementById('f1ValLabel').textContent = '—';
+        document.getElementById('f1DemotionWarn').classList.remove('show');
+        document.getElementById('demotionBadge').classList.remove('show');
+        renderDataExplorer();
+        flashLearnMsg('💀 Dataset wiped');
+      } catch (e) { alert('Clear failed: ' + e.message); }
+    }
+
+    /* ══ IMAGE UPLOAD ══ */
     function triggerFileInput() { document.getElementById('fileInput').removeAttribute('capture'); document.getElementById('fileInput').click(); }
     function onDrop(e) { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) processImageFile(f); }
     function handleFileSelect(e) { const f = e.target.files[0]; if (f) processImageFile(f); e.target.value = ''; }
@@ -2316,14 +2652,8 @@ Respond ONLY with this exact JSON:
       document.getElementById('imgDetValue').className = 'det-badge-value';
       document.getElementById('imgDetScore').textContent = '—';
       setStatus('analyzing');
-
       const reader = new FileReader();
-      reader.onload = e => {
-        const img = new Image();
-        img.onload = () => runImageAnalysis(img);
-        img.onerror = () => showImageError('Could not load image file.');
-        img.src = e.target.result;
-      };
+      reader.onload = e => { const img = new Image(); img.onload = () => runImageAnalysis(img); img.onerror = () => showImageError('Could not load image.'); img.src = e.target.result; };
       reader.onerror = () => showImageError('Could not read file.');
       reader.readAsDataURL(file);
     }
@@ -2331,15 +2661,12 @@ Respond ONLY with this exact JSON:
     async function runImageAnalysis(img) {
       const MAX = 1280; let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
       if (w > MAX || h > MAX) { const s = MAX / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
-      imgCanvas.width = w; imgCanvas.height = h;
-      imgCtx.drawImage(img, 0, 0, w, h);
+      imgCanvas.width = w; imgCanvas.height = h; imgCtx.drawImage(img, 0, 0, w, h);
       imgCanvas.style.display = 'block'; imgCanvas.style.maxWidth = '100%'; imgCanvas.style.maxHeight = '100%';
       document.getElementById('imgThinking').classList.add('show');
-
       const b64 = canvasToBase64(imgCanvas);
       const groqProm = callGroqWithFallback(b64, imgCanvas);
       const poseProm = runImagePose(img);
-
       let groqResult, poseLandmarks;
       try { [groqResult, poseLandmarks] = await Promise.all([groqProm, poseProm]); }
       catch (err) {
@@ -2348,50 +2675,37 @@ Respond ONLY with this exact JSON:
         document.getElementById('rerunBtn').disabled = false; document.getElementById('clearBtn').disabled = false;
         showImageError('Detection error: ' + err.message); return;
       }
-
       document.getElementById('imgThinking').classList.remove('show');
       document.getElementById('processingMsg').style.display = 'none';
       document.getElementById('rerunBtn').disabled = false; document.getElementById('clearBtn').disabled = false;
-
       imgCtx.clearRect(0, 0, w, h); imgCtx.drawImage(img, 0, 0, w, h);
       imgCtx.fillStyle = 'rgba(0,0,0,.28)'; imgCtx.fillRect(0, 0, w, h);
       if (poseLandmarks) drawSkeleton(imgCtx, poseLandmarks, w, h, groqResult.isThreat);
-
       const { isThreat, itemName, confidence, reason } = groqResult;
       const alertThreat = isThreat && (confidence >= confThreshold);
       updateConfBar('imgConfFill', 'imgConfPct', 'imgConfBar', confidence, isThreat);
-
-      const rbox = document.getElementById('imgReasoning');
-      rbox.textContent = '💬 ' + reason; rbox.classList.add('show');
-
-      const banner = document.getElementById('imgResultBanner');
-      const iBadge = document.getElementById('imgDetBadge'), iIcon = document.getElementById('imgDetIcon');
-      const iVal = document.getElementById('imgDetValue');
+      const rbox = document.getElementById('imgReasoning'); rbox.textContent = '💬 ' + reason; rbox.classList.add('show');
+      const banner = document.getElementById('imgResultBanner'), iBadge = document.getElementById('imgDetBadge');
+      const iIcon = document.getElementById('imgDetIcon'), iVal = document.getElementById('imgDetValue');
       document.getElementById('imgDetScore').textContent = Math.round(confidence) + '%';
-
       if (alertThreat) {
         iBadge.className = 'det-badge detected'; iIcon.textContent = '🚨';
         iVal.textContent = (itemName !== 'none' ? itemName.toUpperCase() : 'THREAT') + ' detected'; iVal.className = 'det-badge-value danger-text';
         document.getElementById('imgAlert').className = 'alert-overlay rod';
         document.getElementById('imgAlert').textContent = '⚠ ' + (itemName !== 'none' ? itemName.toUpperCase() : 'THREAT') + ' DETECTED';
-        banner.className = 'img-result-banner rod';
-        banner.textContent = `⚠ ${itemName.toUpperCase()} detected — confidence: ${Math.round(confidence)}%`;
-        alertCount++; document.getElementById('alertCount').textContent = alertCount;
-        setStatus('danger');
+        banner.className = 'img-result-banner rod'; banner.textContent = `⚠ ${itemName.toUpperCase()} — confidence: ${Math.round(confidence)}%`;
+        alertCount++; document.getElementById('alertCount').textContent = alertCount; setStatus('danger');
       } else if (itemName !== 'none' && !isThreat) {
         iBadge.className = 'det-badge safe'; iIcon.textContent = '✅'; iVal.textContent = 'Safe: ' + itemName; iVal.className = 'det-badge-value safe-text';
-        document.getElementById('imgAlert').className = 'alert-overlay no-rod';
-        document.getElementById('imgAlert').textContent = '✓ Holding: ' + itemName;
-        banner.className = 'img-result-banner safe'; banner.textContent = `✓ Safe: ${itemName} — confidence: ${Math.round(confidence)}%`;
-        setStatus('ready');
+        document.getElementById('imgAlert').className = 'alert-overlay no-rod'; document.getElementById('imgAlert').textContent = '✓ Holding: ' + itemName;
+        banner.className = 'img-result-banner safe'; banner.textContent = `✓ Safe: ${itemName} — ${Math.round(confidence)}%`; setStatus('ready');
       } else {
         const lowConf = isThreat && !alertThreat;
         iBadge.className = 'det-badge safe'; iIcon.textContent = '👤';
         iVal.textContent = lowConf ? `Low confidence (${Math.round(confidence)}%) — Safe` : 'No threat detected'; iVal.className = 'det-badge-value safe-text';
-        document.getElementById('imgAlert').className = 'alert-overlay no-rod';
-        document.getElementById('imgAlert').textContent = '✓ No threat';
+        document.getElementById('imgAlert').className = 'alert-overlay no-rod'; document.getElementById('imgAlert').textContent = '✓ No threat';
         banner.className = 'img-result-banner safe';
-        banner.textContent = lowConf ? `ℹ Low confidence (${Math.round(confidence)}% < ${confThreshold}%)` : `✓ No threat — confidence: ${Math.round(confidence)}%`;
+        banner.textContent = lowConf ? `ℹ Low confidence (${Math.round(confidence)}% < ${confThreshold}%)` : `✓ No threat — ${Math.round(confidence)}%`;
         setStatus('ready');
       }
       banner.style.display = 'block';
@@ -2402,57 +2716,64 @@ Respond ONLY with this exact JSON:
       if (typeof Pose === 'undefined') return null;
       imagePose = new Pose({ locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/pose/${f}` });
       imagePose.setOptions({ modelComplexity: 1, smoothLandmarks: false, enableSegmentation: false, minDetectionConfidence: .4, minTrackingConfidence: .4 });
-      return new Promise(resolve => {
-        imagePose.onResults(r => resolve(r.poseLandmarks || null));
-        imagePose.send({ image: img }).catch(() => resolve(null));
-      });
+      return new Promise(resolve => { imagePose.onResults(r => resolve(r.poseLandmarks || null)); imagePose.send({ image: img }).catch(() => resolve(null)); });
     }
 
     function showImageError(msg) {
-      document.getElementById('processingMsg').style.display = 'none';
-      document.getElementById('dropZone').style.display = 'flex';
-      document.getElementById('imgCanvas').style.display = 'none';
-      const b = document.getElementById('imgResultBanner');
-      b.className = 'img-result-banner info'; b.textContent = '⚠ ' + msg; b.style.display = 'block';
-      setStatus('ready');
+      document.getElementById('processingMsg').style.display = 'none'; document.getElementById('dropZone').style.display = 'flex'; document.getElementById('imgCanvas').style.display = 'none';
+      const b = document.getElementById('imgResultBanner'); b.className = 'img-result-banner info'; b.textContent = '⚠ ' + msg; b.style.display = 'block'; setStatus('ready');
     }
     function rerunImage() { if (lastImageFile) processImageFile(lastImageFile); }
     function clearImage() {
       if (imagePose) { try { imagePose.close(); } catch (e) { } imagePose = null; }
-      lastImageFile = null; imgCtx.clearRect(0, 0, imgCanvas.width, imgCanvas.height);
-      imgCanvas.style.display = 'none'; document.getElementById('dropZone').style.display = 'flex';
-      document.getElementById('imgAlert').className = 'alert-overlay';
-      document.getElementById('imgConfBar').style.display = 'none';
-      document.getElementById('imgResultBanner').style.display = 'none';
-      document.getElementById('processingMsg').style.display = 'none';
-      document.getElementById('imgReasoning').classList.remove('show');
-      document.getElementById('imgThinking').classList.remove('show');
+      lastImageFile = null; imgCtx.clearRect(0, 0, imgCanvas.width, imgCanvas.height); imgCanvas.style.display = 'none';
+      document.getElementById('dropZone').style.display = 'flex';
+      document.getElementById('imgAlert').className = 'alert-overlay'; document.getElementById('imgConfBar').style.display = 'none';
+      document.getElementById('imgResultBanner').style.display = 'none'; document.getElementById('processingMsg').style.display = 'none';
+      document.getElementById('imgReasoning').classList.remove('show'); document.getElementById('imgThinking').classList.remove('show');
       document.getElementById('rerunBtn').disabled = true; document.getElementById('clearBtn').disabled = true;
-      document.getElementById('imgDetBadge').className = 'det-badge';
-      document.getElementById('imgDetIcon').textContent = '🟡';
-      document.getElementById('imgDetValue').textContent = 'Upload an image';
-      document.getElementById('imgDetValue').className = 'det-badge-value';
-      document.getElementById('imgDetScore').textContent = '—';
-      setStatus('ready');
+      document.getElementById('imgDetBadge').className = 'det-badge'; document.getElementById('imgDetIcon').textContent = '🟡';
+      document.getElementById('imgDetValue').textContent = 'Upload an image'; document.getElementById('imgDetValue').className = 'det-badge-value';
+      document.getElementById('imgDetScore').textContent = '—'; setStatus('ready');
+    }
+
+    /* ══ EXPORT ══ */
+    function exportDataset() {
+      const dataset = knnExamples.map((ex, i) => ({ id: i, label: ex.label, label_name: ex.label === 1 ? 'threat' : 'safe', item_name: ex.itemName, confidence: ex.confidence, source: ex.source, timestamp: ex.timestamp, confused: confusedIds.has(ex.id), feature_vector: Array.from(ex.vector).slice(0, 64) }));
+      const meta = { app: 'RodGuard AI v4', university: 'Vishwakarma University', total_examples: dataset.length, threats: dataset.filter(d => d.label === 1).length, safe: dataset.filter(d => d.label === 0).length, confused: confusedIds.size, accuracy: accuracyHistory[accuracyHistory.length - 1] || null, f1: f1History[f1History.length - 1] || null, exported_at: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify({ meta, dataset }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rodguard-v4-dataset-${Date.now()}.json`; a.click();
+    }
+
+    /* ══ UI TOGGLES ══ */
+    function toggleLearnPanel() {
+      const c = document.getElementById('learnContent'), i = document.getElementById('learnToggleIcon');
+      c.classList.toggle('collapsed'); i.style.transform = c.classList.contains('collapsed') ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+    function toggleAdvancedControls() {
+      const c = document.getElementById('advancedControls'), b = document.getElementById('advToggleBtn'), i = document.getElementById('advToggleIcon');
+      c.classList.toggle('collapsed'); b.classList.toggle('active'); i.style.transform = c.classList.contains('collapsed') ? 'rotate(0deg)' : 'rotate(180deg)';
     }
 
     /* ══ INIT ══ */
     window.addEventListener('DOMContentLoaded', async () => {
       setStatus('ready');
-      loadMobileNet(); // preload feature extractor
-
+      loadMobileNet();
+      if (window.innerWidth < 600) {
+        document.getElementById('learnContent').classList.add('collapsed');
+        document.getElementById('advancedControls').classList.add('collapsed');
+        document.getElementById('learnToggleIcon').style.transform = 'rotate(0deg)';
+        document.getElementById('advToggleIcon').style.transform = 'rotate(0deg)';
+      }
       try {
         await initDB();
         const stored = await loadFromDB();
         if (stored.length > 0) {
           knnExamples = stored;
-          updateLearningUI();
-          updateAccuracy();
-          flashLearnMsg(`📂 Restored ${stored.length} examples from IndexedDB`);
+          updateLearningUI(); updateAccuracy();
+          flashLearnMsg(`📂 Restored ${stored.length} examples`);
         }
-      } catch (e) {
-        console.error('DB Init failed:', e);
-      }
+      } catch (e) { console.error('DB init failed:', e); }
     });
   </script>
 </body>
